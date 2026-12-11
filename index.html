@@ -2,57 +2,490 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoViewer — Apresentação, Evolução e GeoViewer WEB</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GeoViewer KML &amp; KMZ — Plataforma Geoespacial &amp; App Android</title>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'Segoe UI', 'Roboto', 'sans-serif'],
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
-          },
-          colors: {
-            geoBg: '#090d16',
-            geoPanel: '#0f172a',
-            geoCard: '#1e293b',
-            geoSky: '#38bdf8',
-            geoEmerald: '#10b981',
-            geoAmber: '#f59e0b'
-          }
-        }
-      }
-    };
-  </script>
   <style>
-    html {
-      scroll-behavior: smooth;
-      background-color: #090d16;
-      color: #f8fafc;
+    :root {
+      --bg-dark: #060b14;
+      --bg-card: #0f172a;
+      --bg-elevated: #1e293b;
+      --border: #1e293b;
+      --border-light: #334155;
+      --accent: #38bdf8;
+      --accent-blue: #0284c7;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
     }
-    body {
-      font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg-dark); color: var(--text-main); line-height: 1.55; overflow-x: hidden; }
+    body.web-mode-active { overflow: hidden; }
+
+    /* ================= LANDING PAGE DE APRESENTAÇÃO ================= */
+    #landing-view {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(2, 132, 199, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(16, 185, 129, 0.12) 0%, transparent 38%),
+        var(--bg-dark);
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(6, 11, 20, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .nav-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn-launch-web-nav {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-launch-web-nav:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.45);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 58px 0 46px 0;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #334155;
+      color: #7dd3fc;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 16.5px;
+      color: #cbd5e1;
+      max-width: 620px;
+      margin-bottom: 26px;
+    }
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-hero-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border: 1.5px solid #7dd3fc;
+      color: #ffffff;
+      padding: 15px 26px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.45);
+      transition: transform 0.16s ease;
+    }
+    .btn-hero-primary:hover { transform: translateY(-2px); }
+
+    .btn-hero-play {
+      background: #0f172a;
+      border: 1.5px solid #34d399;
+      color: #ecfdf5;
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: background 0.16s ease;
+    }
+    .btn-hero-play:hover { background: #1e293b; }
+
+    .hero-card {
+      background: linear-gradient(160deg, #0f172a 0%, #09101f 100%);
+      border: 1.5px solid #1e293b;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .hero-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .hero-stat {
+      background: #131c31;
+      border: 1px solid #26344d;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .hero-stat-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .hero-stat-lbl {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* SEÇÕES GERAIS */
+    .section-block {
+      padding: 42px 0;
+    }
+    .section-head {
+      margin-bottom: 24px;
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-green);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: clamp(24px, 3.5vw, 32px);
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 720px;
+    }
+
+    /* LINHA DO TEMPO DE EVOLUÇÃO */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+    .timeline-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .timeline-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .timeline-card p {
+      font-size: 13.8px;
+      color: #cbd5e1;
+    }
+
+    /* RECURSOS DE CAMPO */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .feature-box {
+      background: #0c1426;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .feature-icon {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+    .feature-box h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+    .feature-box p {
+      font-size: 13.5px;
+      color: #94a3b8;
+    }
+
+    /* POLÍTICA DE PRIVACIDADE (GOOGLE PLAY) */
+    .privacy-section {
+      margin: 24px 0 48px 0;
+      padding: 28px 24px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid #1e293b;
+      border-radius: 22px;
+      color: #cbd5e1;
+    }
+    .privacy-section h2 {
+      font-size: 23px;
+      font-weight: 900;
+      color: #38bdf8;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .privacy-updated {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .privacy-card {
+      background: #09101f;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .privacy-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+    .privacy-card p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .privacy-card code {
+      background: #1e293b;
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .site-footer {
+      border-top: 1px solid #1e293b;
+      background: #040811;
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 13.5px;
+      color: #94a3b8;
+    }
+    .site-footer a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .site-footer a:hover { text-decoration: underline; }
+
+    /* ================= APLICAÇÃO GEOVIEWER WEB ================= */
+    #web-app-shell {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
       background: #090d16;
+      width: 100%;
+      height: 100%;
+    }
+    #web-app-shell.active { display: flex; }
+
+    #sidebar {
+      width: 320px; background: #0f172a; border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; z-index: 1000; transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .sidebar-header {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; background: #0b1120;
+    }
+    .brand-title { font-size: 18px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+    .brand-badge { font-size: 11px; background: #1e293b; color: #34d399; padding: 3px 7px; border-radius: 5px; }
+
+    .sidebar-section {
+      padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px;
+    }
+    .section-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      border: 1px solid #334155; border-radius: 9px; padding: 10px 12px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: #1e293b; color: var(--text-main);
+    }
+    .btn-import { background: #0284c7; border-color: #38bdf8; color: #fff; grid-column: span 2; font-size: 14.5px; padding: 11px; }
+    .btn-gps { background: #10b981; border-color: #34d399; color: #04130d; }
+    .btn-gps.tracking { background: #059669; border-color: #a7f3d0; color: #ffffff; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.45); }
+    .btn-sketch { background: #f59e0b; border-color: #fbbf24; color: #090d16; }
+    .btn-back-site { background: #334155; border-color: #64748b; color: #f8fafc; grid-column: span 2; }
+
+    #sidebar-search {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid #334155;
+      background: #090d16; color: #fff; font-size: 14.5px; outline: none;
+    }
+    #search-results-box {
+      max-height: 170px; overflow-y: auto; display: none; flex-direction: column; gap: 5px;
+      background: #090d16; border: 1px solid #334155; border-radius: 9px; padding: 7px;
+    }
+    .search-hit {
+      padding: 8px 10px; border-radius: 7px; background: #1e293b; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; gap: 8px;
+    }
+
+    #layers-list { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .layer-card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 9px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px;
+    }
+    .layer-info { display: flex; align-items: center; gap: 10px; overflow: hidden; cursor: pointer; flex: 1; }
+    .layer-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.65); }
+    .layer-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+    .layer-meta { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .icon-btn {
+      background: #0f172a; border: 1px solid #334155; color: #cbd5e1; border-radius: 7px;
+      padding: 6px 9px; font-size: 14px; cursor: pointer;
+    }
+
+    #workspace { flex: 1; position: relative; height: 100%; background: #060b14; overflow: hidden; }
+    #map { width: 100%; height: 100%; z-index: 1; background: #081221; }
+
+    /* BOTÃO VOLTAR PARA APRESENTAÇÃO NO TOPO ESQUERDO (AO LADO DO ZOOM) */
+    #btn-exit-web-top {
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 10px);
+      left: calc(env(safe-area-inset-left, 0px) + 54px);
+      z-index: 1160;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid #38bdf8;
       color: #f8fafc;
-      overflow-x: hidden;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
-    /* Fundo técnico geoespacial sutil */
-    .geo-grid-bg {
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.16), transparent 58%),
-        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 44px 44px, 44px 44px;
-    }
-
-    /* Marcador pulsante temporário no GeoViewer WEB */
-    .web-highlight-marker {
+    /* MARCADOR VISUAL TEMPORÁRIO DE DESTAQUE */
+    #search-highlight-marker {
       position: relative;
       width: 48px;
       height: 48px;
@@ -61,7 +494,7 @@
       justify-content: center;
       pointer-events: none;
     }
-    .web-highlight-ring {
+    .search-highlight-ring {
       position: absolute;
       width: 44px;
       height: 44px;
@@ -69,9 +502,9 @@
       border: 3.5px solid #facc15;
       background: rgba(250, 204, 21, 0.22);
       box-shadow: 0 0 18px rgba(250, 204, 21, 0.95);
-      animation: webHighlightPulse 1.15s ease-out infinite;
+      animation: searchPulse 1.15s ease-out infinite;
     }
-    .web-highlight-core {
+    .search-highlight-core {
       position: relative;
       width: 16px;
       height: 16px;
@@ -81,12 +514,12 @@
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.85);
       z-index: 2;
     }
-    .web-highlight-tag {
+    .search-highlight-tag {
       position: absolute;
       top: -26px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(9, 13, 22, 0.96);
+      background: rgba(9, 13, 22, 0.95);
       border: 1.5px solid #facc15;
       color: #fef08a;
       font-size: 11.5px;
@@ -97,1694 +530,1782 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
       z-index: 3;
     }
-    @keyframes webHighlightPulse {
+    @keyframes searchPulse {
       0% { transform: scale(0.75); opacity: 1; }
       100% { transform: scale(1.45); opacity: 0.15; }
     }
+
+    /* BARRA DE PESQUISA TRANSPARENTE NO TOPO */
+    #top-quick-search-wrap {
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(250px, calc(100vw - 230px));
+      z-index: 1150;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+    #top-quick-search-wrap > * { pointer-events: auto; }
+    #top-quick-search-wrap.inhibited-by-pill { display: none !important; }
+
+    .top-search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(148, 163, 184, 0.42);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .top-search-box:focus-within {
+      background: rgba(15, 23, 42, 0.88);
+      border-color: #38bdf8;
+    }
+    #top-search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    #top-search-input::placeholder { color: rgba(248, 250, 252, 0.78); font-weight: 600; }
+    #top-search-clear {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    #top-search-results {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 210px;
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+    }
+    .top-search-hit {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* CÁPSULA DE STATUS INFERIOR */
+    #status-bar {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+      left: calc(env(safe-area-inset-left, 0px) + 12px);
+      max-width: calc(100vw - 205px);
+      min-height: 42px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 999px;
+      color: var(--text-main);
+      font-size: 12px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1100;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+    }
+    #status-bar.inhibited-by-pill { display: none !important; }
+    #status-text {
+      color: #cbd5e1;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 90px;
+    }
+    #coord-text {
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      border-left: 1px solid rgba(148, 163, 184, 0.28);
+      padding-left: 8px;
+    }
+
+    /* SE SWITCHER + GAVETA */
+    #se-switcher-container {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 21px);
+      right: calc(env(safe-area-inset-right, 0px) + 86px);
+      z-index: 1210;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+    }
+    #se-switcher-container > * { pointer-events: auto; }
+    #se-switcher-container.inhibited-by-pill { display: none !important; }
+
+    #se-fab-btn {
+      height: 48px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 2px solid #38bdf8;
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72);
+      white-space: nowrap;
+    }
+    #se-fab-btn.has-active {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+      border-color: #7dd3fc;
+    }
+    #se-fab-btn.open { background: #ef4444; border-color: #fca5a5; }
+    .se-fab-counter {
+      background: rgba(9, 13, 22, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    #se-drawer-panel {
+      display: none;
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 78px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(360px, calc(100vw - 24px));
+      max-height: 52dvh;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1.5px solid #38bdf8;
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+      flex-direction: column;
+    }
+    #se-drawer-panel.open { display: flex; }
+
+    .se-drawer-header {
+      padding: 12px 14px;
+      background: #0b1120;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .se-drawer-title { font-size: 14px; font-weight: 800; color: #f8fafc; }
+    .se-drawer-bulk { display: flex; align-items: center; gap: 6px; }
+    .se-bulk-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    #se-drawer-list {
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .se-drawer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+    .se-drawer-item.hidden-layer { opacity: 0.56; filter: grayscale(0.45); border-style: dashed; }
+    .se-drawer-toggle {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .se-drawer-name { font-size: 13.5px; font-weight: 800; overflow-wrap: anywhere; }
+    .se-drawer-badge {
+      background: rgba(9, 13, 22, 0.42);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .se-drawer-zoom {
+      background: rgba(9, 13, 22, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: inherit;
+      border-radius: 10px;
+      min-width: 40px;
+      height: 36px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* MENU "+" CANTO INFERIOR DIREITO */
+    #fab-menu-container {
+      position: absolute;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+      right: calc(env(safe-area-inset-right, 0px) + 12px);
+      z-index: 1200;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 9px;
+      pointer-events: none;
+    }
+    #fab-menu-container > * { pointer-events: auto; }
+    #fab-menu-container.inhibited-by-pill { display: none !important; }
+
+    #fab-actions-list {
+      display: none; flex-direction: column; align-items: flex-end; gap: 8px;
+      margin-bottom: 2px;
+    }
+    #fab-actions-list.open { display: flex; }
+
+    .fab-item {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid #334155; color: #f8fafc; border-radius: 999px;
+      padding: 11px 17px; font-size: 14.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.65); white-space: nowrap;
+    }
+    .fab-item.off-state { background: rgba(30, 41, 59, 0.92); color: #94a3b8; border-style: dashed; }
+    .fab-item-import { background: #0284c7; border-color: #7dd3fc; color: #fff; }
+    .fab-item-gps { background: #10b981; border-color: #6ee7b7; color: #04130d; }
+    .fab-item-gps.tracking { background: #059669; border-color: #a7f3d0; color: #ffffff; }
+    .fab-item-sketch { background: #f59e0b; border-color: #fde68a; color: #090d16; }
+
+    #fab-main-btn {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border: 2px solid #7dd3fc; color: #ffffff;
+      font-size: 34px; font-weight: 900; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 8px 24px rgba(2, 132, 199, 0.55);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    #fab-main-btn.open { transform: rotate(45deg); background: #ef4444; border-color: #fca5a5; }
+
+    /* PÍLULA DE INSPEÇÃO */
+    #quick-inspect-card {
+      display: none;
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      left: calc(env(safe-area-inset-left, 0px) + 10px);
+      right: calc(env(safe-area-inset-right, 0px) + 10px);
+      z-index: 1250;
+      width: calc(100% - 20px);
+      max-width: 780px;
+      max-height: 55vh;
+      overflow-y: auto;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.98);
+      border: 2px solid #38bdf8;
+      border-radius: 26px;
+      padding: 15px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.9);
+      flex-direction: column;
+      gap: 12px;
+    }
+    #quick-inspect-card.active { display: flex; }
+    .inspect-top-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .inspect-header { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; flex: 1 1 auto; min-width: 0; }
+    .inspect-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .inspect-title { font-size: 19px; font-weight: 900; color: #ffffff; overflow-wrap: anywhere; }
+    .inspect-sub { font-size: 14.5px; font-weight: 800; }
+    .inspect-details {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid #475569;
+      border-radius: 14px;
+      padding: 7px 13px;
+    }
+    .inspect-coords {
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: #bae6fd;
+      background: #090d16;
+      border: 1px solid #1e293b;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .inspect-close-btn {
+      width: 44px; height: 44px; min-width: 44px; border-radius: 50%;
+      background: #ef4444; border: 2px solid #fca5a5; color: #ffffff;
+      font-size: 20px; font-weight: 900; cursor: pointer;
+    }
+    .inspect-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .inspect-link {
+      background: #0284c7; border: 1.5px solid #38bdf8; color: #fff; text-decoration: none;
+      font-size: 15px; font-weight: 800; min-height: 46px; padding: 11px 16px;
+      border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 1 1 auto;
+    }
+    .inspect-btn {
+      background: #1e293b; color: #f8fafc; border: 1.5px solid #475569;
+      font-size: 15px; font-weight: 800; min-height: 46px; padding: 11px 15px;
+      border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 1 1 auto;
+    }
+
+    /* POPUP DE PROGRESSO & LEGENDA */
+    #loading-popup-backdrop, #legend-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 3450;
+      background: rgba(2, 6, 23, 0.82);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #loading-popup-backdrop.open, #legend-modal-backdrop.open { display: flex; }
+    #loading-popup-modal {
+      width: min(440px, 100%);
+      background: #0f172a;
+      border: 1.5px solid #334155;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .loading-top-row { display: flex; justify-content: space-between; gap: 12px; }
+    .loading-title { font-size: 16px; font-weight: 800; color: #f8fafc; }
+    .loading-pct { font-family: monospace; font-size: 16px; font-weight: 900; color: #38bdf8; }
+    .loading-step { font-size: 14px; color: #cbd5e1; }
+    .loading-track { width: 100%; height: 14px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .loading-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #0284c7, #10b981); transition: width 0.1s ease; }
+
+    #legend-modal {
+      width: min(480px, 100%);
+      max-height: 88dvh;
+      background: #0f172a;
+      border: 1.5px solid #334155;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .legend-header {
+      padding: 14px 16px;
+      background: #0b1120;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .legend-title { font-size: 17px; font-weight: 800; color: #f8fafc; }
+    .legend-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .dot-normal { width: 16px; height: 16px; border-radius: 50%; background: #38bdf8; border: 2px solid #090d16; flex-shrink: 0; margin-top: 3px; }
+    .dot-cc { width: 20px; height: 20px; border-radius: 50%; background: #fbbf24; border: 3px solid #ffffff; flex-shrink: 0; margin-top: 2px; }
+    .dot-gps { width: 18px; height: 18px; border-radius: 50%; background: #10b981; border: 3px solid #ffffff; flex-shrink: 0; margin-top: 2px; }
+    .feeder-legend-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+    }
+
+    /* CROQUI */
+    #sketch-overlay { position: absolute; inset: 0; z-index: 2500; display: none; }
+    #sketch-overlay.active { display: block; }
+    #sketch-canvas { width: 100%; height: 100%; cursor: crosshair; touch-action: none; display: block; }
+    #sketch-toolbar {
+      position: absolute;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+      left: 50%; transform: translateX(-50%); z-index: 2600;
+      background: rgba(15, 23, 42, 0.97); border: 1px solid #334155; border-radius: 14px;
+      padding: 10px 14px; display: none; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 8px; box-shadow: 0 12px 35px rgba(0,0,0,0.85); width: min(96%, 780px);
+    }
+    #sketch-toolbar.active { display: flex; }
+    .tool-btn { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .tool-btn.selected { background: #38bdf8; color: #090d16; border-color: #7dd3fc; }
+    .color-dot { width: 25px; height: 25px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
+    .color-dot.selected { transform: scale(1.2); box-shadow: 0 0 0 2px #38bdf8; }
+    .btn-export-wm { background: linear-gradient(135deg, #10b981, #059669); color: #04130d; font-weight: 800; border: none; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+    .btn-close-sketch { background: #ef4444; color: #fff; font-weight: 800; border: none; padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+
+    /* BÚSSOLA & SATÉLITE */
+    #map-nav-controls {
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 10px);
+      right: calc(env(safe-area-inset-right, 0px) + 10px);
+      z-index: 1120;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+      pointer-events: none;
+    }
+    #map-nav-controls > * { pointer-events: auto; }
+    #compass-btn {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.92); border: 2px solid #334155;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    #compass-needle { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+    #basemap-toggle-btn {
+      background: rgba(15, 23, 42, 0.92); border: 1.5px solid #38bdf8; color: #f8fafc;
+      border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 34px; }
+    }
+    @media (max-width: 768px) {
+      #sidebar { position: fixed; top: 0; bottom: 0; left: 0; transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+    }
   </style>
 </head>
-<body class="geo-grid-bg min-h-screen flex flex-col">
+<body>
 
-  <!-- Barra de Navegação Superior -->
-  <header class="sticky top-0 z-40 w-full bg-[#090d16]/90 backdrop-blur-md border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="#topo" class="flex items-center gap-2.5 text-lg sm:text-xl font-black tracking-tight text-white">
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/50 text-sky-400">🌐</span>
-        <span>GeoViewer</span>
-        <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
-          Android &amp; Web
-        </span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
-        <a href="#evolucao" class="hover:text-sky-400 transition">Evolução</a>
-        <a href="#recursos" class="hover:text-sky-400 transition">Recursos</a>
-        <a href="#legenda" class="hover:text-sky-400 transition">Legenda</a>
-        <a href="#migracao" class="hover:text-sky-400 transition">Teste Fechado</a>
-      </nav>
-
-      <div class="flex items-center gap-2.5">
-        <button
-          type="button"
-          onclick="openGeoViewerWeb()"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-sky-500/25 border border-sky-300/40 cursor-pointer transition active:scale-95"
-        >
-          <span>🗺️</span>
-          <span>GeoViewer WEB</span>
+<!-- ==================== PÁGINA DE APRESENTAÇÃO ==================== -->
+<div id="landing-view">
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="#" class="nav-brand">🌐 GeoViewer <span class="nav-badge">KML &amp; KMZ</span></a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#evolucao">Evolução</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#privacidade">Política de Privacidade</a>
+        <button type="button" class="btn-launch-web-nav" onclick="openGeoViewerWeb()">
+          🗺️ GeoViewer WEB
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <!-- Notificação / Banner de aviso discreto (substitui alert/confirm) -->
-  <div id="site-toast" class="fixed top-20 right-4 z-[70] hidden max-w-sm rounded-2xl bg-slate-900/95 border border-sky-400/60 px-4 py-3 text-sm font-semibold text-slate-100 shadow-2xl">
-    <div class="flex items-start justify-between gap-3">
-      <span id="site-toast-text">Aviso</span>
-      <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white font-bold cursor-pointer">✕</button>
-    </div>
-  </div>
-
-  <!-- 1. HERO SECTION -->
-  <section id="topo" class="relative pt-12 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-bold text-sky-300">
-          <span>⚡ LINHAS S/ RÓTULO</span>
-          <span class="text-slate-600">•</span>
-          <span>🏷️ RÓTULOS DE CHAVES</span>
-          <span class="text-slate-600">•</span>
-          <span>🟡 DESTAQUE CC</span>
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08]">
-          GeoViewer <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400">KML &amp; KMZ</span>
-        </h1>
-
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-          Visualização geoespacial rápida para redes e operações de campo. Linhas limpas sem rótulo fixo, rótulos inteligentes sem sobreposição para chaves e pontos, destaque visual para equipamentos <strong class="text-amber-300">CC</strong>, marcador pulsante de inspeção e croqui técnico com exportação com marca d'água.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3.5 pt-1">
-          <button
-            type="button"
-            onclick="openGeoViewerWeb()"
-            class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-black text-sm sm:text-base shadow-xl shadow-sky-500/20 cursor-pointer transition active:scale-[0.98]"
-          >
-            <span>🚀</span>
-            <span>GeoViewer WEB</span>
-          </button>
-
-          <a
-            href="https://play.google.com/store/apps/details?id=br.com.bh26.geoviewerkml"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-sm sm:text-base border border-slate-700 transition"
-          >
-            <span>📲</span>
-            <span>Teste Fechado (Google Play)</span>
-          </a>
-
-          <a
-            href="#evolucao"
-            class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-transparent hover:bg-slate-800/60 text-slate-300 hover:text-white font-semibold text-sm border border-slate-800 transition"
-          >
-            <span>Ver Evolução</span>
-          </a>
-        </div>
-
-        <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg">
-          <div class="rounded-2xl bg-[#0f172a]/90 border border-slate-800 p-3.5">
-            <div class="text-xl sm:text-2xl font-black text-sky-400">KML/KMZ</div>
-            <div class="text-xs text-slate-400 font-medium mt-0.5">Leitura direta com JSZip</div>
-          </div>
-          <div class="rounded-2xl bg-[#0f172a]/90 border border-slate-800 p-3.5">
-            <div class="text-xl sm:text-2xl font-black text-emerald-400">CC + GPS</div>
-            <div class="text-xs text-slate-400 font-medium mt-0.5">Destaque e localização</div>
-          </div>
-          <div class="rounded-2xl bg-[#0f172a]/90 border border-slate-800 p-3.5">
-            <div class="text-xl sm:text-2xl font-black text-amber-400">PNG + WM</div>
-            <div class="text-xs text-slate-400 font-medium mt-0.5">Croqui com marca d'água</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cartão Destaque Interativo de Acesso ao GeoViewer WEB -->
-      <div class="lg:col-span-5">
-        <div class="rounded-3xl bg-[#0f172a] border border-sky-400/35 p-5 sm:p-6 shadow-2xl space-y-5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Ambiente Interativo Pronto</span>
-            </div>
-            <span class="text-xs font-mono text-slate-400">MapLibre GL v4.7</span>
-          </div>
-
-          <div class="rounded-2xl bg-[#090d16] border border-slate-800 p-4 space-y-3">
-            <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
-              <span>SE JALES • SABARÁ</span>
-              <span class="text-amber-300 font-bold">● CHAVE CC ATIVA</span>
-            </div>
-            <div class="h-36 rounded-xl bg-gradient-to-br from-slate-900 via-[#0b1b33] to-slate-950 border border-slate-800/90 relative overflow-hidden flex items-center justify-center">
-              <div class="absolute inset-0 opacity-25" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 16px 16px;"></div>
-              <div class="relative flex items-center justify-center">
-                <span class="absolute w-14 h-14 rounded-full border-2 border-amber-400/80 bg-amber-400/15 animate-ping"></span>
-                <span class="relative w-5 h-5 rounded-full bg-red-500 border-2 border-white shadow-lg"></span>
-                <span class="absolute -top-7 px-2.5 py-0.5 rounded-md bg-slate-950 border border-amber-400 text-[11px] font-black text-amber-200 whitespace-nowrap">
-                  JAL05609 • CC
-                </span>
-              </div>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Abra o <strong class="text-white">GeoViewer WEB</strong> para testar imediatamente com dados de demonstração ou importar seus próprios arquivos <code class="text-sky-300">.kml</code> e <code class="text-sky-300">.kmz</code>.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onclick="openGeoViewerWeb()"
-            class="w-full py-3.5 px-5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition shadow-lg shadow-sky-500/20"
-          >
-            <span>🗺️</span>
-            <span>Abrir GeoViewer WEB Agora</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. LINHA DO TEMPO / EVOLUÇÃO DAS MELHORIAS -->
-  <section id="evolucao" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-slate-800/80">
-    <div class="max-w-3xl mb-10">
-      <div class="text-xs font-extrabold uppercase tracking-widest text-sky-400 mb-2">Linha do Tempo</div>
-      <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
-        Evolução das melhorias desde o início do desenvolvimento
-      </h2>
-      <p class="text-slate-300 text-sm sm:text-base mt-2.5 leading-relaxed">
-        Cada etapa foi construída para deixar a leitura em campo mais limpa, rápida e confiável — da renderização de linhas sem poluição visual até o destaque exportado no croqui.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <!-- Etapa 1 -->
-      <article class="rounded-2xl bg-[#0f172a] border border-slate-800 p-5 flex flex-col justify-between hover:border-sky-500/40 transition">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-sky-300">ETAPA 01 • BASE</span>
-            <span class="text-lg">🗺️</span>
-          </div>
-          <h3 class="text-lg font-extrabold text-white">Linhas s/ Rótulo &amp; Rótulos de Chaves</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Remoção de rótulos fixos sobre linhas de rede para evitar poluição visual, mantendo rótulos inteligentes anti-colisão nas chaves e pontos conforme o nível de zoom.
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs font-semibold text-slate-400">
-          Foco: clareza visual em áreas densas
-        </div>
-      </article>
-
-      <!-- Etapa 2 -->
-      <article class="rounded-2xl bg-[#0f172a] border border-slate-800 p-5 flex flex-col justify-between hover:border-amber-400/40 transition">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300">ETAPA 02 • DESTAQUE</span>
-            <span class="text-lg">🟡</span>
-          </div>
-          <h3 class="text-lg font-extrabold text-white">Identificação e Destaque CC</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Detecção automática de pontos e equipamentos com <strong class="text-amber-200">CC</strong>, destacando-os com círculo maior, borda contrastante e prioridade nos rótulos do mapa.
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs font-semibold text-slate-400">
-          Foco: localização imediata de ativos críticos
-        </div>
-      </article>
-
-      <!-- Etapa 3 -->
-      <article class="rounded-2xl bg-[#0f172a] border border-slate-800 p-5 flex flex-col justify-between hover:border-emerald-500/40 transition">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300">ETAPA 03 • PERSISTÊNCIA</span>
-            <span class="text-lg">💾</span>
-          </div>
-          <h3 class="text-lg font-extrabold text-white">Persistência Local &amp; Gaveta de SEs</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Camadas KML/KMZ salvas localmente com controle rápido de visibilidade, enquadramento por SE, botões <em>Todas ON / Inibir</em> e barra de progresso na leitura.
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs font-semibold text-slate-400">
-          Foco: alternar subestações sem reimportar
-        </div>
-      </article>
-
-      <!-- Etapa 4 -->
-      <article class="rounded-2xl bg-[#0f172a] border border-slate-800 p-5 flex flex-col justify-between hover:border-sky-500/40 transition">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300">ETAPA 04 • BUSCA &amp; INSPEÇÃO</span>
-            <span class="text-lg">🔍</span>
-          </div>
-          <h3 class="text-lg font-extrabold text-white">Busca Rápida no Topo &amp; Pílula Responsiva</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Barra de busca transparente no topo para localizar chaves rapidamente e pílula inferior ampliada com coordenadas, cópia rápida, rota no Maps e atalho para o croqui.
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs font-semibold text-slate-400">
-          Foco: agilidade com uma mão no celular ou tela
-        </div>
-      </article>
-
-      <!-- Etapa 5 -->
-      <article class="rounded-2xl bg-[#0f172a] border border-slate-800 p-5 flex flex-col justify-between hover:border-amber-400/40 transition">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300">ETAPA 05 • ANIMAÇÃO</span>
-            <span class="text-lg">🎯</span>
-          </div>
-          <h3 class="text-lg font-extrabold text-white">Marcador Pulsante em Busca e Bolinhas</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Ao selecionar uma chave na busca ou clicar diretamente sobre uma bolinha no mapa, surge um alvo animado com anel amarelo pulsante, núcleo vermelho e etiqueta do ponto.
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs font-semibold text-slate-400">
-          Foco: zero dúvida sobre qual ponto foi selecionado
-        </div>
-      </article>
-
-      <!-- Etapa 6 -->
-      <article class="rounded-2xl bg-[#0f172a] border border-emerald-400/40 p-5 flex flex-col justify-between shadow-lg shadow-emerald-500/5">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300">ETAPA 06 • ATUAL</span>
-            <span class="text-lg">📸</span>
-          </div>
-          <h3 class="text-lg font-extrabold text-white">Destaque no Croqui Exportado c/ Marca d'Água</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            O marcador de destaque ativo é preservado ao abrir o croqui e desenhado no PNG exportado junto com anotações, camada de rótulos, barra técnica e marca d'água.
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs font-semibold text-emerald-300">
-          Novidade mais recente • Disponível no GeoViewer WEB
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- 3. GRADE DE RECURSOS PRINCIPAIS E LEGENDA VISUAL -->
-  <section id="recursos" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-slate-800/80">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
       <div>
-        <div class="text-xs font-extrabold uppercase tracking-widest text-emerald-400 mb-2">Capacidades</div>
-        <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">Recursos principais</h2>
+        <div class="hero-pill">⚡ Inspeção Geoespacial de Redes de Distribuição</div>
+        <h1>Visualização de redes <span>KML e KMZ</span> direto no campo ou navegador.</h1>
+        <p>
+          O <strong>GeoViewer</strong> foi projetado para equipes técnicas e engenharia de distribuição:
+          leitura rápida de arquivos KML/KMZ pesados, alternância instantânea entre subestações (SEs),
+          destaque automático de chaves críticas (<strong>CC</strong>), busca com alvo pulsante e croqui técnico exportável com marca d'água.
+        </p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn-hero-primary" onclick="openGeoViewerWeb()">
+            🚀 Abrir GeoViewer WEB
+          </button>
+          <a href="https://play.google.com/store/apps/details?id=br.com.bh26.geoviewerkml" target="_blank" rel="noopener" class="btn-hero-play">
+            📲 Google Play (Teste Fechado)
+          </a>
+        </div>
       </div>
-      <button
-        type="button"
-        onclick="openGeoViewerWeb()"
-        class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1e293b] hover:bg-slate-700 border border-sky-400/40 text-sky-300 text-sm font-bold cursor-pointer transition"
-      >
-        <span>🗺️</span>
-        <span>Testar no GeoViewer WEB</span>
+
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <span style="font-weight:800; color:#f8fafc;">Arquitetura &amp; Performance</span>
+          <span style="font-size:12px; color:#34d399; font-weight:800;">● Offline-Ready</span>
+        </div>
+        <div class="hero-stat-grid">
+          <div class="hero-stat">
+            <div class="hero-stat-val">WebGL</div>
+            <div class="hero-stat-lbl">Renderização rápida via MapLibre GL JS</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">0 Overlap</div>
+            <div class="hero-stat-lbl">Algoritmo de rótulos sem sobreposição</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">CC Highlight</div>
+            <div class="hero-stat-lbl">Destaque visual automático de pontos CC</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">100% Local</div>
+            <div class="hero-stat-lbl">Sem envio de arquivos para servidores</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVOLUÇÃO DO DESENVOLVIMENTO -->
+    <section id="evolucao" class="section-block">
+      <div class="section-head">
+        <div class="section-kicker">Histórico de Engenharia</div>
+        <h2 class="section-title">Evolução desde o início do desenvolvimento</h2>
+        <p class="section-desc">
+          Cada atualização nasceu diretamente das necessidades reais de operação e vistoria em campo.
+        </p>
+      </div>
+
+      <div class="timeline-grid">
+        <article class="timeline-card">
+          <span class="timeline-step">Fase 01 • Núcleo Cartográfico</span>
+          <h3>Motor KML/KMZ &amp; MapLibre WebGL</h3>
+          <p>
+            Substituição da renderização tradicional por camadas vetoriais WebGL com extração nativa de pacotes <code>.kmz</code> via JSZip, suportando milhares de pontos e trechos sem travamentos.
+          </p>
+        </article>
+
+        <article class="timeline-card">
+          <span class="timeline-step">Fase 02 • Legibilidade em Campo</span>
+          <h3>Rótulos Inteligentes &amp; Destaque CC</h3>
+          <p>
+            Implementação de grade espacial anticolisão para rótulos de chaves, remoção de ruído visual em linhas e destaque automático com borda branca para equipamentos identificados com <strong>CC</strong>.
+          </p>
+        </article>
+
+        <article class="timeline-card">
+          <span class="timeline-step">Fase 03 • Agilidade Operacional</span>
+          <h3>Gaveta de SEs, Busca &amp; Pílula de Inspeção</h3>
+          <p>
+            Criação do seletor rápido de subestações/camadas, barra de pesquisa transparente no topo, marcador pulsante ao localizar ou tocar em uma bolinha e pílula inferior com rota direta no Google Maps.
+          </p>
+        </article>
+
+        <article class="timeline-card">
+          <span class="timeline-step">Fase 04 • Documentação Técnica</span>
+          <h3>Croqui Livre &amp; Exportação com Marca d'Água</h3>
+          <p>
+            Ferramenta integrada de desenho (mão livre, linha, seta e texto) sobre o mapa e rótulos ativos, preservando o destaque da chave selecionada e gravando coordenadas e data/hora no PNG exportado.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- RECURSOS PRINCIPAIS -->
+    <section id="recursos" class="section-block">
+      <div class="section-head">
+        <div class="section-kicker">Ferramentas Integradas</div>
+        <h2 class="section-title">O que você pode fazer no GeoViewer WEB</h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon">📂</div>
+          <h3>Importação KML / KMZ</h3>
+          <p>Carregue múltiplos arquivos simultaneamente direto do navegador com barra de progresso e cores distintas por camada.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">🎯</div>
+          <h3>Alvo Pulsante de Localização</h3>
+          <p>Ao buscar uma chave ou tocar sobre uma bolinha no mapa, um anel animado destaca exatamente o ponto selecionado.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">📍</div>
+          <h3>GPS em Tempo Real</h3>
+          <p>Acompanhe seu deslocamento sobre a rede com centralização automática e pausa inteligente ao arrastar o mapa.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">✏️</div>
+          <h3>Croqui Técnico Exportável</h3>
+          <p>Anote manobras e observações sobre a tela e exporte a imagem com coordenadas, camadas ativas e carimbo de data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== POLÍTICA DE PRIVACIDADE (GOOGLE PLAY) ==================== -->
+    <section id="privacidade" class="privacy-section" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">🔒 Política de Privacidade — GeoViewer KML &amp; KMZ</h2>
+      <div class="privacy-updated">
+        Última atualização: Dezembro de 2026 • Pacote Google Play: <strong>br.com.bh26.geoviewerkml</strong> • Desenvolvedor: <strong>Bruno Balestreiro</strong>
+      </div>
+
+      <p style="font-size: 14.5px; margin-bottom: 12px;">
+        Esta Política de Privacidade descreve como o aplicativo Android <strong>GeoViewer KML &amp; KMZ</strong> e sua versão <strong>GeoViewer WEB</strong> tratam as informações do usuário, em conformidade com as políticas da <strong>Google Play Store</strong> e com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).
+      </p>
+
+      <div class="privacy-grid">
+        <div class="privacy-card">
+          <h3>1. Coleta e Armazenamento de Dados</h3>
+          <p>
+            O <strong>GeoViewer</strong> não exige criação de conta, login, senha ou cadastro pessoal, e <strong>não coleta, transmite, armazena ou vende dados pessoais ou arquivos KML/KMZ em servidores externos</strong>. Todos os arquivos importados permanecem exclusivamente no armazenamento local do dispositivo do usuário.
+          </p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>2. Uso da Localização (GPS)</h3>
+          <p>
+            A permissão de localização precisa (<code>ACCESS_FINE_LOCATION</code>) é utilizada <strong>somente enquanto o aplicativo está em uso</strong> e mediante acionamento explícito do usuário para exibir sua posição em tempo real sobre o mapa. Nenhum histórico de localização é gravado em nuvem ou compartilhado com terceiros.
+          </p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>3. Acesso a Arquivos e Mídia</h3>
+          <p>
+            O seletor de arquivos é utilizado exclusivamente para abrir camadas geoespaciais (<code>.kml</code> e <code>.kmz</code>) escolhidas pelo usuário e salvar imagens de croquis técnicos (<code>.png</code>) exportadas localmente pelo próprio usuário.
+          </p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>4. Serviços de Mapas Base e Rotas</h3>
+          <p>
+            Para exibir o mapa base (visão Satélite e Mapa Normal), o aplicativo realiza requisições padrão de blocos cartográficos (Esri World Imagery / OpenStreetMap). Quando solicitado pelo usuário, as coordenadas de um ponto podem ser abertas no aplicativo Google Maps instalado no dispositivo.
+          </p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>5. Segurança e Exclusão dos Dados</h3>
+          <p>
+            Como todas as camadas ficam armazenadas localmente no dispositivo (armazenamento interno do app ou IndexedDB do navegador), o usuário tem controle total para remover qualquer arquivo a qualquer momento dentro do próprio aplicativo ou apagar todos os dados desinstalando o app.
+          </p>
+        </div>
+
+        <div class="privacy-card">
+          <h3>6. Contato do Desenvolvedor</h3>
+          <p>
+            Em caso de dúvidas, solicitações ou esclarecimentos sobre esta Política de Privacidade, entre em contato com o desenvolvedor <strong>Bruno Balestreiro</strong> através da página oficial do aplicativo na Google Play Store ou deste repositório.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>GeoViewer KML &amp; KMZ</strong> • Desenvolvido por Bruno Balestreiro
+    </div>
+    <div style="margin-top: 8px;">
+      <a href="#privacidade">Política de Privacidade</a> •
+      <a href="javascript:void(0)" onclick="openGeoViewerWeb()">GeoViewer WEB</a> •
+      <a href="https://play.google.com/store/apps/details?id=br.com.bh26.geoviewerkml" target="_blank" rel="noopener">Google Play Store</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== APLICAÇÃO INTERATIVA GEOVIEWER WEB ==================== -->
+<div id="web-app-shell" aria-label="GeoViewer WEB">
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-title">🌐 GeoViewer <span class="brand-badge">WEB</span></div>
+      <button type="button" class="icon-btn" onclick="toggleSidebar()">✕</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">Arquivos &amp; Ferramentas</div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-import" onclick="triggerFilePicker()">📂 Importar KML / KMZ</button>
+        <input type="file" id="file-input" accept=".kml,.kmz,.xml,*/*" multiple style="display:none;" onchange="handleFiles(this.files)" />
+        <button type="button" class="btn btn-gps" id="btn-gps-follow" onclick="locateUser()">📍 Seguir GPS</button>
+        <button type="button" class="btn btn-sketch" onclick="openSketchMode()">✏️ Croqui</button>
+        <button type="button" class="btn" onclick="toggleLabels()" id="btn-labels">🏷️ Rótulos: ON</button>
+        <button type="button" class="btn" onclick="loadDemoNetwork()">⚡ Rede Demo</button>
+        <button type="button" class="btn" onclick="fitAllNetworks()">🎯 Enquadrar</button>
+        <button type="button" class="btn" onclick="openLegendModal()">🎨 Legenda</button>
+        <button type="button" class="btn btn-back-site" onclick="closeGeoViewerWeb()">← Voltar à Apresentação</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="section-label">Localizar Ponto / Chave</div>
+      <input type="text" id="sidebar-search" placeholder="Ex: JAL05609, CC..." oninput="handleSearch(this.value)" />
+      <div id="search-results-box"></div>
+    </div>
+
+    <div class="sidebar-section" style="border-bottom:none; padding-bottom:4px;">
+      <div class="section-label">Camadas Carregadas (<span id="layer-count">0</span>)</div>
+    </div>
+    <div id="layers-list"></div>
+  </aside>
+
+  <main id="workspace">
+    <div id="map"></div>
+
+    <button type="button" id="btn-exit-web-top" onclick="closeGeoViewerWeb()" title="Voltar para a página de apresentação">
+      ← Site
+    </button>
+
+    <div id="top-quick-search-wrap">
+      <div class="top-search-box">
+        <span>🔍</span>
+        <input
+          type="text"
+          id="top-search-input"
+          placeholder="Buscar chave..."
+          autocomplete="off"
+          oninput="handleTopQuickSearch(this.value)"
+        />
+        <button type="button" id="top-search-clear" onclick="clearTopQuickSearch()" title="Limpar busca">✕</button>
+      </div>
+      <div id="top-search-results"></div>
+    </div>
+
+    <footer id="status-bar">
+      <span id="status-text">Pronto</span>
+      <span id="coord-text">-20.26890, -50.54940</span>
+    </footer>
+
+    <div id="se-switcher-container">
+      <div id="se-drawer-panel">
+        <div class="se-drawer-header">
+          <span class="se-drawer-title">⚡ Camadas / SEs</span>
+          <div class="se-drawer-bulk">
+            <button type="button" class="se-bulk-btn" onclick="setAllNetworksVisibility(true)">Todas ON</button>
+            <button type="button" class="se-bulk-btn" onclick="setAllNetworksVisibility(false)">Inibir</button>
+          </div>
+        </div>
+        <div id="se-drawer-list"></div>
+      </div>
+      <button type="button" id="se-fab-btn" onclick="toggleSeDrawer()" title="Alternar camadas / SEs">
+        <span>⚡ SE</span>
+        <span class="se-fab-counter" id="se-fab-counter">0/0</span>
       </button>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="rounded-2xl bg-[#0f172a] border border-slate-800 p-5 space-y-2">
-        <div class="text-2xl">📂</div>
-        <h3 class="font-extrabold text-white">Importação KML &amp; KMZ</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">Abre arquivos <code class="text-sky-300">.kml</code> e pacotes <code class="text-sky-300">.kmz</code> extraindo geometrias e descrições com barra de progresso.</p>
+    <div id="fab-menu-container">
+      <div id="fab-actions-list">
+        <button type="button" class="fab-item" onclick="closeFabMenu(); toggleSidebar()">☰ Camadas &amp; Busca</button>
+        <button type="button" class="fab-item fab-item-import" onclick="closeFabMenu(); triggerFilePicker()">📂 Importar KML / KMZ</button>
+        <button type="button" class="fab-item" onclick="closeFabMenu(); loadDemoNetwork()">⚡ Carregar Rede Demo</button>
+        <button type="button" class="fab-item fab-item-gps" id="float-btn-gps" onclick="closeFabMenu(); locateUser()">📍 Seguir GPS</button>
+        <button type="button" class="fab-item" onclick="closeFabMenu(); fitAllNetworks()">🎯 Enquadrar Tudo</button>
+        <button type="button" class="fab-item" onclick="closeFabMenu(); openLegendModal()">🎨 Legenda do Mapa</button>
+        <button type="button" class="fab-item" onclick="toggleLabels()" id="float-btn-labels">🏷️ Rótulos: ON</button>
+        <button type="button" class="fab-item fab-item-sketch" onclick="closeFabMenu(); openSketchMode()">✏️ Desenhar Croqui</button>
       </div>
-      <div class="rounded-2xl bg-[#0f172a] border border-slate-800 p-5 space-y-2">
-        <div class="text-2xl">🛰️</div>
-        <h3 class="font-extrabold text-white">Satélite, Normal &amp; Bússola</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">Alternância instantânea entre imagem de satélite e mapa normal, com bússola interativa para alinhar ao Norte.</p>
+      <button type="button" id="fab-main-btn" onclick="toggleFabMenu()" title="Abrir ferramentas">+</button>
+    </div>
+
+    <div id="map-nav-controls">
+      <button type="button" id="compass-btn" onclick="resetMapNorth()" title="Alinhar ao Norte">
+        <div id="compass-needle">
+          <svg width="30" height="30" viewBox="0 0 32 32">
+            <polygon points="16,2 21,16 16,13 11,16" fill="#ef4444" />
+            <polygon points="16,30 21,16 16,19 11,16" fill="#cbd5e1" />
+            <circle cx="16" cy="16" r="2.2" fill="#0f172a" stroke="#ffffff" stroke-width="1"/>
+            <text x="16" y="9.5" text-anchor="middle" font-size="6.5" font-weight="900" fill="#ffffff" font-family="Arial, sans-serif">N</text>
+          </svg>
+        </div>
+      </button>
+      <button type="button" id="basemap-toggle-btn" onclick="toggleBasemapStyle()">
+        🛰️ Satélite
+      </button>
+    </div>
+
+    <div id="quick-inspect-card">
+      <div class="inspect-top-bar">
+        <div class="inspect-header">
+          <div class="inspect-title-row">
+            <div class="inspect-title" id="inspect-title">Ativo</div>
+            <div class="inspect-sub" id="inspect-sub">Rede</div>
+          </div>
+          <div id="inspect-details" class="inspect-details" style="display:none;"></div>
+          <div class="inspect-coords" id="inspect-coords">0.000000, 0.000000</div>
+        </div>
+        <button type="button" class="inspect-close-btn" onclick="closeInspectCard()" aria-label="Fechar">✕</button>
       </div>
-      <div class="rounded-2xl bg-[#0f172a] border border-slate-800 p-5 space-y-2">
-        <div class="text-2xl">📍</div>
-        <h3 class="font-extrabold text-white">GPS em Tempo Real</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">Acompanhe sua posição no mapa com marcador verde de alta visibilidade e pausa automática ao arrastar o mapa.</p>
-      </div>
-      <div class="rounded-2xl bg-[#0f172a] border border-slate-800 p-5 space-y-2">
-        <div class="text-2xl">✏️</div>
-        <h3 class="font-extrabold text-white">Croqui Técnico &amp; Exportação</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">Desenhe à mão livre, linhas, setas e textos com múltiplas cores e exporte PNG com destaque do ponto e marca d'água.</p>
+      <div class="inspect-actions">
+        <a id="inspect-gmaps" href="#" target="_blank" rel="noopener" class="inspect-link">🧭 Maps</a>
+        <button type="button" class="inspect-btn" onclick="copyInspectCoords()">📋 Coord</button>
+        <button type="button" class="inspect-btn" onclick="openSketchMode()">✏️ Croqui</button>
       </div>
     </div>
 
-    <!-- LEGENDA VISUAL -->
-    <div id="legenda" class="mt-14 rounded-3xl bg-[#0f172a] border border-slate-800 p-6 sm:p-8">
-      <div class="mb-6">
-        <div class="text-xs font-extrabold uppercase tracking-widest text-amber-400 mb-1.5">Legenda Visual</div>
-        <h3 class="text-xl sm:text-2xl font-black text-white">Símbolos e camadas no mapa</h3>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="rounded-2xl bg-[#1e293b]/80 border border-slate-700/80 p-4 flex items-start gap-3.5">
-          <div class="w-9 h-9 rounded-xl bg-[#090d16] flex items-center justify-center shrink-0 mt-0.5">
-            <span class="w-4 h-4 rounded-full bg-[#38bdf8] border-2 border-[#090d16]"></span>
-          </div>
-          <div>
-            <div class="text-sm font-extrabold text-white">Bolinha Padrão</div>
-            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Chave, poste, transformador ou ponto da rede colorido conforme a camada.</p>
-          </div>
+    <div id="loading-popup-backdrop">
+      <div id="loading-popup-modal">
+        <div class="loading-top-row">
+          <div class="loading-title" id="loading-popup-title">Carregando arquivos...</div>
+          <div class="loading-pct" id="loading-popup-pct">0%</div>
         </div>
-
-        <div class="rounded-2xl bg-[#1e293b]/80 border border-slate-700/80 p-4 flex items-start gap-3.5">
-          <div class="w-9 h-9 rounded-xl bg-[#090d16] flex items-center justify-center shrink-0 mt-0.5">
-            <span class="w-5 h-5 rounded-full bg-[#fbbf24] border-[3px] border-white shadow"></span>
-          </div>
-          <div>
-            <div class="text-sm font-extrabold text-white">Destaque CC</div>
-            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Ponto ou equipamento identificado com <strong>CC</strong>, com círculo maior e borda branca.</p>
-          </div>
-        </div>
-
-        <div class="rounded-2xl bg-[#1e293b]/80 border border-slate-700/80 p-4 flex items-start gap-3.5">
-          <div class="w-9 h-9 rounded-xl bg-[#090d16] flex items-center justify-center shrink-0 mt-0.5">
-            <span class="w-6 h-1.5 rounded-full bg-[#4ade80]"></span>
-          </div>
-          <div>
-            <div class="text-sm font-extrabold text-white">Linhas de Rede</div>
-            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Trechos sem rótulo fixo para manter o mapa limpo; toque na linha para inspecionar.</p>
-          </div>
-        </div>
-
-        <div class="rounded-2xl bg-[#1e293b]/80 border border-slate-700/80 p-4 flex items-start gap-3.5">
-          <div class="w-9 h-9 rounded-xl bg-[#090d16] flex items-center justify-center shrink-0 mt-0.5">
-            <span class="w-5 h-5 rounded-full bg-[#10b981] border-[3px] border-white"></span>
-          </div>
-          <div>
-            <div class="text-sm font-extrabold text-white">Localização GPS</div>
-            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Sua posição atual em tempo real quando o modo <strong>Seguir GPS</strong> está ativo.</p>
-          </div>
+        <div class="loading-step" id="loading-popup-step">Preparando leitura...</div>
+        <div class="loading-track">
+          <div class="loading-fill" id="loading-popup-bar"></div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- SEÇÃO TESTE FECHADO / MIGRAÇÃO -->
-  <section id="migracao" class="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-slate-800/80">
-    <div class="rounded-3xl bg-gradient-to-br from-[#0f172a] to-[#0b1526] border border-sky-500/30 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-      <div class="space-y-2 max-w-2xl">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Google Play • Teste Fechado</div>
-        <h3 class="text-xl sm:text-2xl font-black text-white">Migração do Teste Interno para o Teste Fechado</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Se você já testava a versão anterior do teste interno no Android, recomenda-se exportar/salvar seus croquis importantes, remover o app antigo e instalar pela nova versão do teste fechado usando a conta Google cadastrada.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-3 shrink-0">
-        <a
-          href="https://play.google.com/store/apps/details?id=br.com.bh26.geoviewerkml"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition"
-        >
-          <span>🔗</span>
-          <span>Acessar Teste Fechado</span>
-        </a>
-        <button
-          type="button"
-          onclick="openGeoViewerWeb()"
-          class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm cursor-pointer transition"
-        >
-          <span>🗺️</span>
-          <span>GeoViewer WEB</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- RODAPÉ -->
-  <footer class="mt-auto py-8 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-[#090d16] text-center sm:text-left">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div>GeoViewer KML &amp; KMZ • Apresentação &amp; GeoViewer WEB</div>
-      <div>Desenvolvido por <strong class="text-emerald-400">Bruno Balestreiro</strong></div>
-    </div>
-  </footer>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL INTERATIVO DO GEOVIEWER WEB                                      -->
-  <!-- ===================================================================== -->
-  <div
-    id="geoviewer-web-modal"
-    class="fixed inset-0 z-50 hidden flex-col bg-[#090d16] text-slate-100"
-    role="dialog"
-    aria-modal="true"
-    aria-label="GeoViewer WEB Interativo"
-  >
-    <!-- Barra superior do GeoViewer WEB -->
-    <div class="h-14 px-3 sm:px-5 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between gap-2 shrink-0 z-30">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="text-base sm:text-lg font-black text-sky-400 truncate">🗺️ GeoViewer WEB</span>
-        <span id="web-status-pill" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-emerald-300 border border-slate-700">
-          Pronto
-        </span>
-      </div>
-
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button
-          type="button"
-          onclick="triggerWebFilePicker()"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-extrabold cursor-pointer transition"
-        >
-          <span>📂</span>
-          <span>Importar KML/KMZ</span>
-        </button>
-        <input
-          type="file"
-          id="web-file-input"
-          accept=".kml,.kmz,.xml,*/*"
-          multiple
-          class="hidden"
-          onchange="handleWebFiles(this.files)"
-        />
-
-        <button
-          type="button"
-          onclick="openWebSketchMode()"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold cursor-pointer transition"
-        >
-          <span>✏️</span>
-          <span class="hidden sm:inline">Croqui</span>
-        </button>
-
-        <button
-          type="button"
-          onclick="closeGeoViewerWeb()"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-extrabold cursor-pointer transition"
-          title="Fechar GeoViewer WEB"
-        >
-          <span>✕</span>
-          <span>Fechar</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Corpo principal do GeoViewer WEB -->
-    <div class="relative flex-1 flex overflow-hidden">
-      <!-- Painel lateral de Camadas / SEs e Busca -->
-      <aside id="web-sidebar" class="w-80 max-w-[85vw] bg-[#0f172a] border-r border-slate-800 flex flex-col shrink-0 z-20 transition-transform duration-200 absolute md:relative inset-y-0 left-0 -translate-x-full md:translate-x-0">
-        <div class="p-3.5 border-b border-slate-800 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Buscar Chave / Ponto</span>
-            <button type="button" onclick="toggleWebSidebar()" class="md:hidden text-xs font-bold text-slate-400 hover:text-white cursor-pointer">✕</button>
-          </div>
-          <input
-            type="text"
-            id="web-sidebar-search"
-            placeholder="Ex: JAL05609, SAB0102, CC..."
-            oninput="handleWebSearch(this.value, 'sidebar')"
-            class="w-full px-3 py-2 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"
-          />
-          <div id="web-sidebar-results" class="hidden flex-col gap-1.5 max-h-40 overflow-y-auto bg-[#090d16] border border-slate-800 rounded-xl p-2"></div>
+    <div id="legend-modal-backdrop" onclick="if(event.target === this) closeLegendModal()">
+      <div id="legend-modal">
+        <div class="legend-header">
+          <div class="legend-title">🎨 Legenda do Mapa</div>
+          <button type="button" class="icon-btn" onclick="closeLegendModal()">✕</button>
         </div>
-
-        <div class="p-3.5 border-b border-slate-800 flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-            SEs / Camadas (<span id="web-layer-count">0</span>)
-          </span>
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="setAllWebLayersVisible(true)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-extrabold text-emerald-300 cursor-pointer">
-              Todas ON
-            </button>
-            <button type="button" onclick="setAllWebLayersVisible(false)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-extrabold text-slate-300 cursor-pointer">
-              Inibir
-            </button>
-          </div>
-        </div>
-
-        <div id="web-layers-list" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
-
-        <div class="p-3 border-t border-slate-800 bg-[#0b1120] flex flex-wrap gap-2">
-          <button type="button" onclick="toggleWebLabels()" id="web-btn-labels" class="flex-1 py-2 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-100 cursor-pointer">
-            🏷️ Rótulos: ON
-          </button>
-          <button type="button" onclick="fitAllWebLayers()" class="flex-1 py-2 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-100 cursor-pointer">
-            🎯 Enquadrar
-          </button>
-          <button type="button" onclick="loadSampleWebData()" class="w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-xs font-extrabold text-emerald-300 cursor-pointer">
-            ⚡ Recarregar Dados Demo (JAL / SAB)
-          </button>
-        </div>
-      </aside>
-
-      <!-- Área do Mapa -->
-      <div id="web-map-workspace" class="relative flex-1 h-full bg-[#060b14] overflow-hidden">
-        <div id="web-map" class="w-full h-full"></div>
-
-        <!-- Barra de busca rápida flutuante no topo do mapa -->
-        <div id="web-top-search" class="absolute top-3 left-1/2 -translate-x-1/2 z-20 w-[min(280px,calc(100vw-160px))] flex flex-col gap-1.5">
-          <div class="flex items-center gap-2 h-10 px-3.5 rounded-full bg-[#0f172a]/85 backdrop-blur-md border border-slate-600/60 focus-within:border-sky-400 shadow-lg">
-            <span class="text-sm">🔍</span>
-            <input
-              type="text"
-              id="web-top-search-input"
-              placeholder="Buscar chave..."
-              autocomplete="off"
-              oninput="handleWebSearch(this.value, 'top')"
-              class="flex-1 min-w-0 bg-transparent border-none outline-none text-xs sm:text-sm font-bold text-white placeholder-slate-300/80"
-            />
-            <button
-              type="button"
-              id="web-top-search-clear"
-              onclick="clearWebTopSearch()"
-              class="hidden text-xs font-black text-slate-300 hover:text-white cursor-pointer"
-              title="Limpar busca"
-            >
-              ✕
-            </button>
-          </div>
-          <div id="web-top-search-results" class="hidden flex-col gap-1 max-h-52 overflow-y-auto rounded-2xl bg-[#0f172a]/95 backdrop-blur-md border border-sky-400/50 p-1.5 shadow-2xl"></div>
-        </div>
-
-        <!-- Controles superiores esquerdos (Menu lateral + GPS) -->
-        <div class="absolute top-3 left-3 z-20 flex flex-col gap-2">
-          <button
-            type="button"
-            onclick="toggleWebSidebar()"
-            class="md:hidden w-10 h-10 rounded-xl bg-[#0f172a]/95 border border-slate-700 text-white font-bold flex items-center justify-center shadow-lg cursor-pointer"
-            title="Camadas e Busca"
-          >
-            ☰
-          </button>
-          <button
-            type="button"
-            onclick="locateWebUser()"
-            id="web-btn-gps"
-            class="w-10 h-10 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black flex items-center justify-center shadow-lg cursor-pointer"
-            title="Minha localização GPS"
-          >
-            📍
-          </button>
-        </div>
-
-        <!-- Controles superiores direitos (Bússola + Satélite/Normal) -->
-        <div class="absolute top-3 right-3 z-20 flex flex-col items-end gap-2">
-          <button
-            type="button"
-            onclick="resetWebMapNorth()"
-            title="Alinhar ao Norte"
-            class="w-11 h-11 rounded-full bg-[#0f172a]/95 border-2 border-slate-700 flex items-center justify-center shadow-lg cursor-pointer"
-          >
-            <span id="web-compass-needle" class="inline-block transition-transform duration-75">
-              <svg width="28" height="28" viewBox="0 0 32 32">
-                <polygon points="16,2 21,16 16,13 11,16" fill="#ef4444" />
-                <polygon points="16,30 21,16 16,19 11,16" fill="#cbd5e1" />
-                <circle cx="16" cy="16" r="2.2" fill="#0f172a" stroke="#ffffff" stroke-width="1"/>
-                <text x="16" y="9.5" text-anchor="middle" font-size="6.5" font-weight="900" fill="#ffffff" font-family="Arial, sans-serif">N</text>
-              </svg>
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onclick="toggleWebBasemap()"
-            id="web-basemap-btn"
-            class="px-3 py-1.5 rounded-full bg-[#0f172a]/95 border border-sky-400 text-xs font-extrabold text-white shadow-lg cursor-pointer"
-          >
-            🛰️ Satélite
-          </button>
-        </div>
-
-        <!-- Barra de coordenadas inferior esquerda -->
-        <div id="web-coord-bar" class="absolute bottom-4 left-3 z-20 px-3.5 py-2 rounded-full bg-[#0f172a]/95 border border-slate-700/80 text-xs font-mono font-bold text-sky-400 shadow-lg pointer-events-none">
-          -20.268900, -50.549400
-        </div>
-
-        <!-- Pílula de Inspeção do Ponto/Chave -->
-        <div id="web-inspect-card" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[min(680px,calc(100vw-20px))] rounded-3xl bg-[#0f172a]/98 border-2 border-sky-400 p-4 shadow-2xl flex-col gap-3">
-          <div class="flex items-start justify-between gap-3">
-            <div class="space-y-1.5 min-w-0">
-              <div class="flex flex-wrap items-center gap-2">
-                <h4 id="web-inspect-title" class="text-lg font-black text-white break-words">Chave</h4>
-                <span id="web-inspect-sub" class="text-xs font-extrabold text-sky-300">Camada</span>
-              </div>
-              <div id="web-inspect-desc" class="hidden text-xs sm:text-sm font-semibold text-slate-200 bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5"></div>
-              <div id="web-inspect-coords" class="inline-block text-xs font-mono font-bold text-sky-200 bg-[#090d16] border border-slate-800 px-3 py-1 rounded-full">
-                0.000000, 0.000000
-              </div>
+        <div class="legend-body">
+          <div class="legend-item">
+            <span class="dot-normal"></span>
+            <div>
+              <strong style="color:#fff;">Bolinha Padrão (Borda Escura)</strong>
+              <p style="font-size:13px; color:#cbd5e1; margin-top:2px;">Chave, transformador ou ponto comum da rede.</p>
             </div>
-            <button
-              type="button"
-              onclick="closeWebInspectCard()"
-              class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-500 border border-rose-300 text-white font-black flex items-center justify-center shrink-0 cursor-pointer"
-              title="Fechar inspeção"
-            >
-              ✕
-            </button>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <a
-              id="web-inspect-gmaps"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex-1 min-w-[120px] py-2.5 px-4 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-extrabold text-center transition"
-            >
-              🧭 Google Maps
-            </a>
-            <button
-              type="button"
-              onclick="copyWebInspectCoords()"
-              class="flex-1 min-w-[110px] py-2.5 px-4 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs sm:text-sm font-extrabold cursor-pointer transition"
-            >
-              📋 Copiar Coord
-            </button>
-            <button
-              type="button"
-              onclick="openWebSketchMode()"
-              class="flex-1 min-w-[110px] py-2.5 px-4 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold cursor-pointer transition"
-            >
-              ✏️ Croqui
-            </button>
+          <div class="legend-item">
+            <span class="dot-cc"></span>
+            <div>
+              <strong style="color:#fff;">Bolinha Maior com Borda Branca (Destaque CC)</strong>
+              <p style="font-size:13px; color:#cbd5e1; margin-top:2px;">Equipamento ou ponto identificado com <strong>CC</strong>.</p>
+            </div>
           </div>
-        </div>
-
-        <!-- Overlay de Croqui do GeoViewer WEB -->
-        <div id="web-sketch-overlay" class="hidden absolute inset-0 z-30">
-          <canvas id="web-sketch-canvas" class="w-full h-full cursor-crosshair touch-none block"></canvas>
-        </div>
-
-        <!-- Barra de ferramentas do Croqui -->
-        <div id="web-sketch-toolbar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[min(760px,calc(100vw-20px))] rounded-2xl bg-[#0f172a]/98 border border-slate-700 p-2.5 shadow-2xl flex-wrap items-center justify-center gap-2">
-          <button type="button" data-web-tool="pen" onclick="setWebSketchTool('pen', this)" class="web-tool-btn px-3 py-1.5 rounded-lg bg-sky-400 text-slate-950 text-xs font-extrabold cursor-pointer">✏️ Livre</button>
-          <button type="button" data-web-tool="line" onclick="setWebSketchTool('line', this)" class="web-tool-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 text-xs font-bold cursor-pointer">📏 Linha</button>
-          <button type="button" data-web-tool="arrow" onclick="setWebSketchTool('arrow', this)" class="web-tool-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 text-xs font-bold cursor-pointer">↗️ Seta</button>
-          <button type="button" data-web-tool="text" onclick="setWebSketchTool('text', this)" class="web-tool-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 text-xs font-bold cursor-pointer">🔤 Texto</button>
-
-          <div class="flex items-center gap-1.5 px-1">
-            <button type="button" onclick="setWebSketchColor('#ef4444', this)" class="web-color-dot w-6 h-6 rounded-full bg-[#ef4444] ring-2 ring-sky-400 cursor-pointer"></button>
-            <button type="button" onclick="setWebSketchColor('#facc15', this)" class="web-color-dot w-6 h-6 rounded-full bg-[#facc15] border border-white/60 cursor-pointer"></button>
-            <button type="button" onclick="setWebSketchColor('#38bdf8', this)" class="web-color-dot w-6 h-6 rounded-full bg-[#38bdf8] border border-white/60 cursor-pointer"></button>
-            <button type="button" onclick="setWebSketchColor('#22c55e', this)" class="web-color-dot w-6 h-6 rounded-full bg-[#22c55e] border border-white/60 cursor-pointer"></button>
-            <button type="button" onclick="setWebSketchColor('#ffffff', this)" class="web-color-dot w-6 h-6 rounded-full bg-[#ffffff] border border-slate-400 cursor-pointer"></button>
+          <div class="legend-item">
+            <span class="dot-gps"></span>
+            <div>
+              <strong style="color:#fff;">Bolinha Verde com Halo Branco</strong>
+              <p style="font-size:13px; color:#cbd5e1; margin-top:2px;">Sua localização atual via GPS.</p>
+            </div>
           </div>
-
-          <button type="button" onclick="undoWebSketch()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer">↩️</button>
-          <button type="button" onclick="clearWebSketch()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer">🗑️</button>
-          <button type="button" onclick="exportWebSketchWithWatermark()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black cursor-pointer">
-            📸 Exportar PNG c/ Marca d'Água
-          </button>
-          <button type="button" onclick="closeWebSketchMode()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold cursor-pointer">
-            ✕ Sair
-          </button>
+          <div>
+            <div class="section-label" style="margin-bottom:8px;">Camadas Carregadas</div>
+            <div id="legend-dynamic-list"></div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script>
-    let toastTimer = null;
-    function showToast(msg) {
-      const box = document.getElementById('site-toast');
-      const txt = document.getElementById('site-toast-text');
-      if (!box || !txt) return;
-      txt.textContent = msg;
-      box.classList.remove('hidden');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.add('hidden'), 3600);
+    <div id="sketch-overlay"><canvas id="sketch-canvas"></canvas></div>
+    <div id="sketch-toolbar">
+      <button type="button" class="tool-btn selected" data-tool="pen" onclick="setTool('pen', this)">✏️ Livre</button>
+      <button type="button" class="tool-btn" data-tool="line" onclick="setTool('line', this)">📏 Linha</button>
+      <button type="button" class="tool-btn" data-tool="arrow" onclick="setTool('arrow', this)">↗️ Seta</button>
+      <button type="button" class="tool-btn" data-tool="text" onclick="setTool('text', this)">🔤 Texto</button>
+      <div style="display:flex; gap:6px; align-items:center; margin: 0 4px;">
+        <div class="color-dot selected" style="background:#ef4444;" onclick="setColor('#ef4444', this)"></div>
+        <div class="color-dot" style="background:#facc15;" onclick="setColor('#facc15', this)"></div>
+        <div class="color-dot" style="background:#38bdf8;" onclick="setColor('#38bdf8', this)"></div>
+        <div class="color-dot" style="background:#22c55e;" onclick="setColor('#22c55e', this)"></div>
+        <div class="color-dot" style="background:#ffffff;" onclick="setColor('#ffffff', this)"></div>
+      </div>
+      <button type="button" class="tool-btn" onclick="undoSketch()">↩️ Desfazer</button>
+      <button type="button" class="tool-btn" onclick="clearSketch()">🗑️ Limpar</button>
+      <button type="button" class="btn-export-wm" onclick="exportSketchWithWatermark()">📸 Exportar c/ Marca d'Água</button>
+      <button type="button" id="btn-close-sketch" class="btn-close-sketch" onclick="closeSketchMode()">✕ Sair</button>
+    </div>
+  </main>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+  let map = null;
+  let webBooted = false;
+  let activeInspectLatLng = null;
+  let currentBasemap = 'satellite';
+  let labelCanvas = null;
+  let labelRafId = null;
+  let userGpsMarker = null;
+  let gpsWatchId = null;
+  let followGpsActive = false;
+  let searchHighlightMarker = null;
+  let activeHighlightData = null;
+
+  const networks = [];
+  const searchableItems = [];
+  let labelMode = 'on';
+
+  function openGeoViewerWeb() {
+    document.body.classList.add('web-mode-active');
+    document.getElementById('web-app-shell').classList.add('active');
+    if (!map) {
+      initMap();
     }
-    function hideToast() {
-      const box = document.getElementById('site-toast');
-      if (box) box.classList.add('hidden');
-    }
-
-    /* ===================================================================== */
-    /* GEOVIEWER WEB INTERATIVO                                              */
-    /* ===================================================================== */
-    const webThemes = [
-      { bg: '#0284c7', text: '#ffffff', stroke: '#38bdf8', ccStroke: '#fde047', ccBg: '#0369a1', weight: 5 },
-      { bg: '#16a34a', text: '#ffffff', stroke: '#4ade80', ccStroke: '#fde047', ccBg: '#15803d', weight: 5 },
-      { bg: '#d97706', text: '#090d16', stroke: '#fbbf24', ccStroke: '#fef08a', ccBg: '#b45309', weight: 5 },
-      { bg: '#e11d48', text: '#ffffff', stroke: '#fb7185', ccStroke: '#fde047', ccBg: '#be123c', weight: 5 },
-      { bg: '#9333ea', text: '#ffffff', stroke: '#c084fc', ccStroke: '#fde047', ccBg: '#7e22ce', weight: 5 }
-    ];
-
-    let webMap = null;
-    let webLabelCanvas = null;
-    let webLabelRaf = null;
-    let webHighlightMarker = null;
-    let webActiveHighlight = null;
-    let webActiveInspectLatLng = null;
-    let webBasemap = 'satellite';
-    let webLabelMode = 'on';
-    let webGpsMarker = null;
-
-    const webNetworks = [];
-    const webSearchable = [];
-
-    // Dados KML de demonstração para teste imediato sem arquivo externo
-    const SAMPLE_KML_JAL = `<?xml version="1.0" encoding="UTF-8"?>
-    <kml xmlns="http://www.opengis.net/kml/2.2">
-      <Document>
-        <name>JAL_DEMO.kml</name>
-        <Placemark>
-          <name>JAL05609 • CC</name>
-          <description>Chave automática telecomandada — Alimentador JAL-01 (Destaque CC)</description>
-          <Point><coordinates>-50.54940,-20.26890,0</coordinates></Point>
-        </Placemark>
-        <Placemark>
-          <name>JAL05614</name>
-          <description>Chave fusível de ramal — Setor Norte</description>
-          <Point><coordinates>-50.55320,-20.26640,0</coordinates></Point>
-        </Placemark>
-        <Placemark>
-          <name>TR-JAL-102</name>
-          <description>Transformador 75 kVA — Rede Secundária</description>
-          <Point><coordinates>-50.54580,-20.27120,0</coordinates></Point>
-        </Placemark>
-        <Placemark>
-          <name>Trecho Principal JAL-01</name>
-          <description>Rede MT 13,8 kV (sem rótulo fixo)</description>
-          <LineString>
-            <coordinates>
-              -50.55500,-20.26520,0
-              -50.55320,-20.26640,0
-              -50.54940,-20.26890,0
-              -50.54580,-20.27120,0
-            </coordinates>
-          </LineString>
-        </Placemark>
-      </Document>
-    </kml>`;
-
-    const SAMPLE_KML_SAB = `<?xml version="1.0" encoding="UTF-8"?>
-    <kml xmlns="http://www.opengis.net/kml/2.2">
-      <Document>
-        <name>SAB_DEMO.kml</name>
-        <Placemark>
-          <name>SAB0102 • CC</name>
-          <description>Chave religadora — Alimentador SAB-02 (Destaque CC)</description>
-          <Point><coordinates>-50.54210,-20.26510,0</coordinates></Point>
-        </Placemark>
-        <Placemark>
-          <name>SAB0109</name>
-          <description>Ponto de seccionamento — Ramal Leste</description>
-          <Point><coordinates>-50.53840,-20.26780,0</coordinates></Point>
-        </Placemark>
-        <Placemark>
-          <name>Trecho Ramal SAB-02</name>
-          <description>Rede MT — Sabará</description>
-          <LineString>
-            <coordinates>
-              -50.54940,-20.26890,0
-              -50.54210,-20.26510,0
-              -50.53840,-20.26780,0
-            </coordinates>
-          </LineString>
-        </Placemark>
-      </Document>
-    </kml>`;
-
-    function setWebStatus(msg) {
-      const el = document.getElementById('web-status-pill');
-      if (el) el.textContent = msg;
-    }
-
-    function openGeoViewerWeb() {
-      const modal = document.getElementById('geoviewer-web-modal');
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      setTimeout(() => {
-        initWebMap();
-        if (webMap) {
-          webMap.resize();
-          redrawWebLabels();
-        }
-        if (webNetworks.length === 0) {
-          loadSampleWebData();
-        }
-      }, 60);
-    }
-
-    function closeGeoViewerWeb() {
-      closeWebSketchMode();
-      const modal = document.getElementById('geoviewer-web-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+    setTimeout(() => {
+      if (map) map.resize();
+      if (!webBooted) {
+        webBooted = true;
+        restoreSavedLayersOnBoot();
       }
+    }, 80);
+  }
+
+  function closeGeoViewerWeb() {
+    document.body.classList.remove('web-mode-active');
+    document.getElementById('web-app-shell').classList.remove('active');
+    closeFabMenu();
+    closeSeDrawer();
+    closeTopSearchResults();
+  }
+
+  function showLoadingPopup(title, stepText, pct) {
+    const backdrop = document.getElementById('loading-popup-backdrop');
+    const titleEl = document.getElementById('loading-popup-title');
+    const stepEl = document.getElementById('loading-popup-step');
+    const pctEl = document.getElementById('loading-popup-pct');
+    const barEl = document.getElementById('loading-popup-bar');
+    if (!backdrop) return;
+    backdrop.classList.add('open');
+    if (title && titleEl) titleEl.textContent = title;
+    if (stepText && stepEl) stepEl.textContent = stepText;
+    if (typeof pct === 'number') {
+      const safePct = Math.max(0, Math.min(100, Math.round(pct)));
+      if (pctEl) pctEl.textContent = `${safePct}\%`; if (barEl) barEl.style.width = `${safePct}%`;
     }
+  }
 
-    function toggleWebSidebar() {
-      const sb = document.getElementById('web-sidebar');
-      if (!sb) return;
-      sb.classList.toggle('-translate-x-full');
-      setTimeout(() => {
-        if (webMap) {
-          webMap.resize();
-          redrawWebLabels();
-        }
-      }, 220);
+  function hideLoadingPopup() {
+    const backdrop = document.getElementById('loading-popup-backdrop');
+    if (backdrop) backdrop.classList.remove('open');
+  }
+
+  function setStatus(msg) {
+    const el = document.getElementById('status-text');
+    if (el) el.textContent = msg;
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    if (window.map) setTimeout(() => window.map.resize(), 220);
+  }
+
+  function triggerFilePicker() {
+    const input = document.getElementById('file-input');
+    if (!input) return;
+    input.value = '';
+    input.click();
+  }
+
+  const layerThemes = [
+    { bg: '#0284c7', text: '#ffffff', stroke: '#38bdf8', ccStroke: '#bae6fd', ccBg: '#0369a1', dash: null, weight: 5 },
+    { bg: '#16a34a', text: '#ffffff', stroke: '#4ade80', ccStroke: '#bbf7d0', ccBg: '#15803d', dash: null, weight: 5 },
+    { bg: '#d97706', text: '#090d16', stroke: '#fbbf24', ccStroke: '#fef08a', ccBg: '#b45309', dash: null, weight: 5 },
+    { bg: '#e11d48', text: '#ffffff', stroke: '#fb7185', ccStroke: '#fecdd3', ccBg: '#be123c', dash: null, weight: 5 },
+    { bg: '#9333ea', text: '#ffffff', stroke: '#c084fc', ccStroke: '#e9d5ff', ccBg: '#7e22ce', dash: [3, 2], weight: 5 },
+    { bg: '#0d9488', text: '#ffffff', stroke: '#2dd4bf', ccStroke: '#99f6e4', ccBg: '#0f766e', dash: [2, 1.5], weight: 5 }
+  ];
+
+  function getThemeForIndex(idx) {
+    return layerThemes[idx % layerThemes.length];
+  }
+
+  function shouldIgnoreItem(name) {
+    if (!name) return false;
+    return /^\d{7,}$/.test(name.trim());
+  }
+
+  function isCcItem(text) {
+    if (!text) return false;
+    return /(?:^|[\s\-_/|:;,(])CC(?:$|[\s\-_/|:;,.()0-9])/i.test(text.trim()) || /\bCC\b/i.test(text);
+  }
+
+  function cleanKmlDescription(rawDesc) {
+    if (!rawDesc) return '';
+    const tmp = document.createElement('div');
+    tmp.innerHTML = rawDesc;
+    return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function clearSearchHighlightMarker() {
+    if (searchHighlightMarker) {
+      searchHighlightMarker.remove();
+      searchHighlightMarker = null;
     }
+    activeHighlightData = null;
+  }
 
-    function triggerWebFilePicker() {
-      const inp = document.getElementById('web-file-input');
-      if (!inp) return;
-      inp.value = '';
-      inp.click();
+  function showSearchHighlightMarker(label, latlng) {
+    if (!map || !latlng || typeof maplibregl === 'undefined') return;
+    clearSearchHighlightMarker();
+    const safeLabel = label || 'Ponto';
+    activeHighlightData = { label: safeLabel, latlng: [latlng[0], latlng[1]] };
+
+    const el = document.createElement('div');
+    el.id = 'search-highlight-marker';
+    el.innerHTML = `
+      <div class="search-highlight-tag">${safeLabel}</div>
+      <div class="search-highlight-ring"></div>
+      <div class="search-highlight-core"></div>
+    `;
+
+    searchHighlightMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
+      .setLngLat([latlng[1], latlng[0]])
+      .addTo(map);
+  }
+
+  function renderLegendDynamicList() {
+    const box = document.getElementById('legend-dynamic-list');
+    if (!box) return;
+    if (!networks.length) {
+      box.innerHTML = '<div style="font-size:13px; color:#94a3b8;">Nenhuma camada carregada ainda.</div>';
+      return;
     }
-
-    function isWebCc(text) {
-      if (!text) return false;
-      return /(?:^|[\s\-_/|:;,(])CC(?:$|[\s\-_/|:;,.()0-9])/i.test(text.trim()) || /\bCC\b/i.test(text);
-    }
-
-    function cleanWebDesc(raw) {
-      if (!raw) return '';
-      const div = document.createElement('div');
-      div.innerHTML = raw;
-      return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
-    }
-
-    function clearWebHighlightMarker() {
-      if (webHighlightMarker) {
-        webHighlightMarker.remove();
-        webHighlightMarker = null;
-      }
-      webActiveHighlight = null;
-    }
-
-    function showWebHighlightMarker(label, latlng) {
-      if (!webMap || !latlng || typeof maplibregl === 'undefined') return;
-      clearWebHighlightMarker();
-
-      const safeLabel = label || 'Chave';
-      webActiveHighlight = { label: safeLabel, latlng: [latlng[0], latlng[1]] };
-
-      const el = document.createElement('div');
-      el.className = 'web-highlight-marker';
-      el.innerHTML = `
-        <div class="web-highlight-tag">${safeLabel}</div>
-        <div class="web-highlight-ring"></div>
-        <div class="web-highlight-core"></div>
+    box.innerHTML = '';
+    networks.forEach(net => {
+      const row = document.createElement('div');
+      row.className = 'feeder-legend-row';
+      row.innerHTML = `
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="width:14px; height:14px; border-radius:50%; background:${net.theme.stroke}; display:inline-block;"></span>
+          <strong style="color:#f8fafc;">${net.name}</strong>
+        </div>
+        <span style="color:#cbd5e1;">${net.count} itens • ${net.visible ? 'Ativa' : 'Inibida'}</span>
       `;
+      box.appendChild(row);
+    });
+  }
 
-      webHighlightMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
-        .setLngLat([latlng[1], latlng[0]])
-        .addTo(webMap);
+  function openLegendModal() {
+    renderLegendDynamicList();
+    document.getElementById('legend-modal-backdrop').classList.add('open');
+  }
+
+  function closeLegendModal() {
+    document.getElementById('legend-modal-backdrop').classList.remove('open');
+  }
+
+  function updateGpsFollowButtons() {
+    const sideBtn = document.getElementById('btn-gps-follow');
+    const floatBtn = document.getElementById('float-btn-gps');
+    const label = followGpsActive ? '🛑 Parar GPS' : '📍 Seguir GPS';
+    if (sideBtn) {
+      sideBtn.textContent = label;
+      sideBtn.classList.toggle('tracking', followGpsActive);
     }
-
-    function initWebMap() {
-      if (webMap) return;
-      if (typeof maplibregl === 'undefined') {
-        setWebStatus('Sem conexão com mapa');
-        return;
-      }
-      try {
-        webMap = new maplibregl.Map({
-          container: 'web-map',
-          center: [-50.5494, -20.2689],
-          zoom: 15,
-          bearing: 0,
-          pitch: 0,
-          dragRotate: true,
-          touchZoomRotate: true,
-          preserveDrawingBuffer: true,
-          attributionControl: false,
-          style: {
-            version: 8,
-            sources: {
-              'web-esri-sat': {
-                type: 'raster',
-                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-                tileSize: 256,
-                maxzoom: 20
-              },
-              'web-osm-norm': {
-                type: 'raster',
-                tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-                tileSize: 256,
-                maxzoom: 19
-              }
-            },
-            layers: [
-              { id: 'web-esri-layer', type: 'raster', source: 'web-esri-sat', layout: { visibility: 'visible' } },
-              { id: 'web-osm-layer', type: 'raster', source: 'web-osm-norm', layout: { visibility: 'none' } }
-            ]
-          }
-        });
-
-        webMap.addControl(new maplibregl.NavigationControl({ showCompass: false, showZoom: true }), 'top-left');
-        setupWebLabelCanvas();
-
-        webMap.on('rotate', updateWebCompass);
-        webMap.on('move', scheduleWebLabels);
-        webMap.on('zoom', scheduleWebLabels);
-        webMap.on('resize', scheduleWebLabels);
-        webMap.on('mousemove', e => {
-          const coordEl = document.getElementById('web-coord-bar');
-          if (coordEl) coordEl.textContent = `${e.lngLat.lat.toFixed(6)}, ${e.lngLat.lng.toFixed(6)}`;
-        });
-      } catch (err) {
-        setWebStatus('Erro ao iniciar mapa');
-      }
+    if (floatBtn) {
+      floatBtn.textContent = label;
+      floatBtn.classList.toggle('tracking', followGpsActive);
     }
+  }
 
-    function setupWebLabelCanvas() {
-      if (!webMap || webLabelCanvas) return;
-      const container = webMap.getCanvasContainer();
-      webLabelCanvas = document.createElement('canvas');
-      webLabelCanvas.style.position = 'absolute';
-      webLabelCanvas.style.top = '0';
-      webLabelCanvas.style.left = '0';
-      webLabelCanvas.style.pointerEvents = 'none';
-      webLabelCanvas.style.zIndex = '5';
-      container.appendChild(webLabelCanvas);
+  function stopGpsFollow(msg) {
+    if (gpsWatchId !== null && navigator.geolocation) {
+      navigator.geolocation.clearWatch(gpsWatchId);
+      gpsWatchId = null;
     }
+    followGpsActive = false;
+    updateGpsFollowButtons();
+    if (msg) setStatus(msg);
+  }
 
-    function scheduleWebLabels() {
-      if (webLabelRaf !== null) return;
-      webLabelRaf = requestAnimationFrame(() => {
-        webLabelRaf = null;
-        redrawWebLabelsNow();
-      });
+  function setControlsInhibitedByPill(inhibited) {
+    const statusBar = document.getElementById('status-bar');
+    const seBox = document.getElementById('se-switcher-container');
+    const fabBox = document.getElementById('fab-menu-container');
+    const topSearch = document.getElementById('top-quick-search-wrap');
+    if (inhibited) {
+      closeFabMenu();
+      closeSeDrawer();
     }
+    if (statusBar) statusBar.classList.toggle('inhibited-by-pill', inhibited);
+    if (seBox) seBox.classList.toggle('inhibited-by-pill', inhibited);
+    if (fabBox) fabBox.classList.toggle('inhibited-by-pill', inhibited);
+    if (topSearch) topSearch.classList.toggle('inhibited-by-pill', inhibited);
+  }
 
-    function redrawWebLabels() {
-      scheduleWebLabels();
-    }
+  function openInspectCard(title, network, latlng, colorHex, descText) {
+    activeInspectLatLng = latlng;
+    document.getElementById('inspect-title').textContent = title || 'Ponto / Trecho';
+    const subEl = document.getElementById('inspect-sub');
+    subEl.textContent = network || 'Camada KML/KMZ';
+    subEl.style.color = colorHex || '#38bdf8';
 
-    function redrawWebLabelsNow() {
-      if (!webMap || !webLabelCanvas) return;
-      const box = document.getElementById('web-map');
-      const w = box ? box.clientWidth : 0;
-      const h = box ? box.clientHeight : 0;
-      if (w <= 0 || h <= 0) return;
-
-      if (webLabelCanvas.width !== w || webLabelCanvas.height !== h) {
-        webLabelCanvas.width = w;
-        webLabelCanvas.height = h;
-      }
-      const ctx = webLabelCanvas.getContext('2d');
-      ctx.clearRect(0, 0, w, h);
-      if (webLabelMode !== 'on') return;
-
-      const placed = [];
-      ctx.font = 'bold 12px Inter, Segoe UI, sans-serif';
-      ctx.textBaseline = 'middle';
-
-      for (const net of webNetworks) {
-        if (!net.visible || !net.labels) continue;
-        for (const lbl of net.labels) {
-          const pt = webMap.project([lbl.latlng[1], lbl.latlng[0]]);
-          if (pt.x < -120 || pt.x > w + 120 || pt.y < -40 || pt.y > h + 40) continue;
-          const bw = ctx.measureText(lbl.text).width + 10;
-          const bh = 20;
-          const rx = pt.x + 10;
-          const ry = pt.y - bh / 2;
-
-          const overlaps = placed.some(r => !(rx + bw + 3 <= r.x || r.x + r.w + 3 <= rx || ry + bh + 3 <= r.y || r.y + r.h + 3 <= ry));
-          if (overlaps) continue;
-          placed.push({ x: rx, y: ry, w: bw, h: bh });
-
-          ctx.fillStyle = lbl.isCc ? (net.theme.ccBg || '#0369a1') : 'rgba(9, 13, 22, 0.92)';
-          ctx.fillRect(rx, ry, bw, bh);
-          ctx.strokeStyle = lbl.color;
-          ctx.lineWidth = lbl.isCc ? 1.8 : 1.1;
-          ctx.strokeRect(rx, ry, bw, bh);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillText(lbl.text, rx + 5, ry + bh / 2);
-        }
-      }
-    }
-
-    function updateWebCompass() {
-      if (!webMap) return;
-      const needle = document.getElementById('web-compass-needle');
-      if (needle) needle.style.transform = `rotate(${-webMap.getBearing()}deg)`;
-    }
-
-    function resetWebMapNorth() {
-      if (!webMap) return;
-      webMap.easeTo({ bearing: 0, pitch: 0, duration: 350 });
-    }
-
-    function toggleWebBasemap() {
-      if (!webMap) return;
-      webBasemap = webBasemap === 'satellite' ? 'normal' : 'satellite';
-      const btn = document.getElementById('web-basemap-btn');
-      if (webBasemap === 'satellite') {
-        if (webMap.getLayer('web-esri-layer')) webMap.setLayoutProperty('web-esri-layer', 'visibility', 'visible');
-        if (webMap.getLayer('web-osm-layer')) webMap.setLayoutProperty('web-osm-layer', 'visibility', 'none');
-        if (btn) btn.textContent = '🛰️ Satélite';
+    const detailsEl = document.getElementById('inspect-details');
+    if (detailsEl) {
+      if (descText) {
+        detailsEl.textContent = descText;
+        detailsEl.style.display = 'inline-block';
       } else {
-        if (webMap.getLayer('web-esri-layer')) webMap.setLayoutProperty('web-esri-layer', 'visibility', 'none');
-        if (webMap.getLayer('web-osm-layer')) webMap.setLayoutProperty('web-osm-layer', 'visibility', 'visible');
-        if (btn) btn.textContent = '🗺️ Normal';
+        detailsEl.textContent = '';
+        detailsEl.style.display = 'none';
       }
     }
 
-    function toggleWebLabels() {
-      webLabelMode = webLabelMode === 'on' ? 'off' : 'on';
-      const btn = document.getElementById('web-btn-labels');
-      if (btn) btn.textContent = `🏷️ Rótulos: ${webLabelMode.toUpperCase()}`;
-      redrawWebLabels();
-    }
+    document.getElementById('inspect-coords').textContent = `${latlng[0].toFixed(6)},${latlng[1].toFixed(6)}`;
+    document.getElementById('inspect-gmaps').href = `https://www.google.com/maps/dir/?api=1&destination=${latlng[0]},${latlng[1]}`;
+    document.getElementById('quick-inspect-card').classList.add('active');
+    setControlsInhibitedByPill(true);
+  }
 
-    function locateWebUser() {
-      if (!webMap || !navigator.geolocation) {
-        showToast('Geolocalização não disponível neste navegador.');
-        return;
-      }
-      setWebStatus('Localizando GPS...');
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          const { latitude, longitude } = pos.coords;
-          if (!webGpsMarker) {
-            const el = document.createElement('div');
-            el.className = 'w-5 h-5 rounded-full bg-emerald-500 border-[3px] border-white shadow-lg';
-            webGpsMarker = new maplibregl.Marker({ element: el }).setLngLat([longitude, latitude]).addTo(webMap);
-          } else {
-            webGpsMarker.setLngLat([longitude, latitude]);
+  function closeInspectCard() {
+    clearSearchHighlightMarker();
+    document.getElementById('quick-inspect-card').classList.remove('active');
+    setControlsInhibitedByPill(false);
+  }
+
+  function copyInspectCoords() {
+    if (!activeInspectLatLng) return;
+    const txt = `${activeInspectLatLng[0].toFixed(6)},${activeInspectLatLng[1].toFixed(6)}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => setStatus(`Copiado: ${txt}`)).catch(() => {}); } }  function updateCompassNeedle() { if (!map) return; const needle = document.getElementById('compass-needle'); if (needle) needle.style.transform = `rotate(${-map.getBearing()}deg)`;
+  }
+
+  function resetMapNorth() {
+    if (!map) return;
+    map.easeTo({ bearing: 0, pitch: 0, duration: 350 });
+    setStatus('Norte');
+  }
+
+  function toggleBasemapStyle() {
+    if (!map) return;
+    currentBasemap = currentBasemap === 'satellite' ? 'normal' : 'satellite';
+    const btn = document.getElementById('basemap-toggle-btn');
+    if (currentBasemap === 'satellite') {
+      if (map.getLayer('esri-sat-layer')) map.setLayoutProperty('esri-sat-layer', 'visibility', 'visible');
+      if (map.getLayer('osm-normal-layer')) map.setLayoutProperty('osm-normal-layer', 'visibility', 'none');
+      if (btn) btn.textContent = '🛰️ Satélite';
+    } else {
+      if (map.getLayer('esri-sat-layer')) map.setLayoutProperty('esri-sat-layer', 'visibility', 'none');
+      if (map.getLayer('osm-normal-layer')) map.setLayoutProperty('osm-normal-layer', 'visibility', 'visible');
+      if (btn) btn.textContent = '🗺️ Normal';
+    }
+  }
+
+  function setupLabelOverlayCanvas() {
+    const container = map.getCanvasContainer();
+    labelCanvas = document.createElement('canvas');
+    labelCanvas.style.position = 'absolute';
+    labelCanvas.style.top = '0';
+    labelCanvas.style.left = '0';
+    labelCanvas.style.pointerEvents = 'none';
+    labelCanvas.style.zIndex = '5';
+    container.appendChild(labelCanvas);
+  }
+
+  function scheduleLabelsRedraw() {
+    if (labelRafId !== null) return;
+    labelRafId = requestAnimationFrame(() => {
+      labelRafId = null;
+      redrawLabelsCanvasNow();
+    });
+  }
+
+  function redrawLabelsCanvas() {
+    scheduleLabelsRedraw();
+  }
+
+  function redrawLabelsCanvasNow() {
+    if (!map || !labelCanvas) return;
+    const mapEl = document.getElementById('map');
+    const w = mapEl.clientWidth;
+    const h = mapEl.clientHeight;
+    if (w <= 0 || h <= 0) return;
+
+    if (labelCanvas.width !== w || labelCanvas.height !== h) {
+      labelCanvas.width = w;
+      labelCanvas.height = h;
+    }
+    const ctx = labelCanvas.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
+    if (labelMode !== 'on') return;
+
+    const zoom = map.getZoom();
+    const step = zoom >= 16.5 ? 1 : (zoom >= 15.0 ? 2 : 5);
+    const boxH = 22;
+    const padX = 5;
+    const gap = 3;
+    const cellSize = 80;
+    const placedGrid = new Map();
+
+    function rectsOverlap(a, b) {
+      return !(a.x + a.w + gap <= b.x || b.x + b.w + gap <= a.x || a.y + a.h + gap <= b.y || b.y + b.h + gap <= a.y);
+    }
+    function canPlaceBox(rect) {
+      if (rect.x < 4 || rect.x + rect.w > w - 4 || rect.y < 4 || rect.y + rect.h > h - 4) return false;
+      const minGx = Math.floor(rect.x / cellSize) - 1;
+      const maxGx = Math.floor((rect.x + rect.w) / cellSize) + 1;
+      const minGy = Math.floor(rect.y / cellSize) - 1;
+      const maxGy = Math.floor((rect.y + rect.h) / cellSize) + 1;
+      for (let gx = minGx; gx <= maxGx; gx++) {
+        for (let gy = minGy; gy <= maxGy; gy++) {
+          const cell = placedGrid.get(`${gx},${gy}`);
+          if (!cell) continue;
+          for (let c = 0; c < cell.length; c++) {
+            if (rectsOverlap(rect, cell[c])) return false;
           }
-          webMap.flyTo({ center: [longitude, latitude], zoom: 17, duration: 500 });
-          setWebStatus('GPS ativo');
+        }
+      }
+      return true;
+    }
+    function registerBox(rect) {
+      const minGx = Math.floor(rect.x / cellSize);
+      const maxGx = Math.floor((rect.x + rect.w) / cellSize);
+      const minGy = Math.floor(rect.y / cellSize);
+      const maxGy = Math.floor((rect.y + rect.h) / cellSize);
+      for (let gx = minGx; gx <= maxGx; gx++) {
+        for (let gy = minGy; gy <= maxGy; gy++) {
+          const key = `${gx},${gy}`;
+          let cell = placedGrid.get(key);
+          if (!cell) { cell = []; placedGrid.set(key, cell); }
+          cell.push(rect);
+        }
+      }
+    }
+
+    const candidates = [];
+    for (let n = 0; n < networks.length; n++) {
+      const net = networks[n];
+      if (!net.visible || !net.labels) continue;
+      for (let i = 0; i < net.labels.length; i += step) {
+        const item = net.labels[i];
+        const pt = map.project([item.latlng[1], item.latlng[0]]);
+        if (pt.x < -140 || pt.x > w + 140 || pt.y < -60 || pt.y > h + 60) continue;
+        candidates.push({
+          text: item.text, px: pt.x, py: pt.y, color: item.color, isCc: item.isCc, ccBg: net.theme.ccBg || '#0f172a'
+        });
+      }
+    }
+    candidates.sort((a, b) => (b.isCc ? 1 : 0) - (a.isCc ? 1 : 0));
+
+    ctx.font = zoom >= 16.5 ? 'bold 13px Segoe UI, sans-serif' : 'bold 12px Segoe UI, sans-serif';
+    ctx.textBaseline = 'middle';
+
+    for (let i = 0; i < candidates.length; i++) {
+      const item = candidates[i];
+      const boxW = ctx.measureText(item.text).width + padX * 2;
+      const offsets = [
+        { x: item.px + 11, y: item.py - boxH / 2 },
+        { x: item.px - boxW / 2, y: item.py - boxH - 11 },
+        { x: item.px - boxW - 11, y: item.py - boxH / 2 },
+        { x: item.px - boxW / 2, y: item.py + 11 }
+      ];
+      let chosen = null;
+      for (let o = 0; o < offsets.length; o++) {
+        const rect = { x: offsets[o].x, y: offsets[o].y, w: boxW, h: boxH };
+        if (canPlaceBox(rect)) { chosen = rect; break; }
+      }
+      if (!chosen) continue;
+      registerBox(chosen);
+
+      ctx.fillStyle = item.isCc ? item.ccBg : 'rgba(9, 13, 22, 0.92)';
+      ctx.fillRect(chosen.x, chosen.y, chosen.w, chosen.h);
+      ctx.strokeStyle = item.color;
+      ctx.lineWidth = item.isCc ? 1.8 : 1.1;
+      ctx.strokeRect(chosen.x, chosen.y, chosen.w, chosen.h);
+      ctx.fillStyle = item.isCc ? '#ffffff' : '#f8fafc';
+      ctx.fillText(item.text, chosen.x + padX, chosen.y + chosen.h / 2);
+    }
+  }
+
+  function initMap() {
+    if (map || typeof maplibregl === 'undefined') return;
+    map = new maplibregl.Map({
+      container: 'map',
+      center: [-50.5494, -20.2689],
+      zoom: 15,
+      preserveDrawingBuffer: true,
+      attributionControl: false,
+      style: {
+        version: 8,
+        sources: {
+          'esri-sat': {
+            type: 'raster',
+            tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+            tileSize: 256,
+            maxzoom: 20
+          },
+          'osm-normal': {
+            type: 'raster',
+            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            maxzoom: 19
+          }
         },
-        () => {
-          setWebStatus('GPS indisponível');
-          showToast('Não foi possível obter a localização GPS.');
-        }
-      );
-    }
-
-    function parseWebCoords(coordStr) {
-      const pts = [];
-      for (const tok of coordStr.trim().split(/\s+/)) {
-        const parts = tok.split(',');
-        if (parts.length < 2) continue;
-        const lng = parseFloat(parts[0]);
-        const lat = parseFloat(parts[1]);
-        if (!Number.isNaN(lat) && !Number.isNaN(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
-          pts.push([lat, lng]);
-        }
+        layers: [
+          { id: 'esri-sat-layer', type: 'raster', source: 'esri-sat', layout: { visibility: 'visible' } },
+          { id: 'osm-normal-layer', type: 'raster', source: 'osm-normal', layout: { visibility: 'none' } }
+        ]
       }
-      return pts;
-    }
+    });
+    window.map = map;
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false, showZoom: true }), 'top-left');
+    setupLabelOverlayCanvas();
 
-    async function addWebKmlLayer(name, kmlText, shouldFit) {
-      if (!webMap) initWebMap();
-      if (!webMap) return;
-
-      const xml = new DOMParser().parseFromString(kmlText.replace(/^\uFEFF/, '').trim(), 'text/xml');
-      if (xml.getElementsByTagName('parsererror').length > 0) {
-        showToast(`XML inválido em ${name}`);
-        return;
+    map.on('rotate', updateCompassNeedle);
+    map.on('move', scheduleLabelsRedraw);
+    map.on('zoom', scheduleLabelsRedraw);
+    map.on('resize', scheduleLabelsRedraw);
+    map.on('dragstart', () => {
+      if (followGpsActive) {
+        followGpsActive = false;
+        updateGpsFollowButtons();
+        setStatus('GPS pausado');
       }
+    });
+    map.on('moveend', scheduleLabelsRedraw);
+    map.on('mousemove', e => {
+      document.getElementById('coord-text').textContent = `${e.lngLat.lat.toFixed(6)},${e.lngLat.lng.toFixed(6)}`;
+    });
+    map.on('click', () => {
+      closeFabMenu();
+      closeSeDrawer();
+      closeTopSearchResults();
+    });
+  }
 
-      const theme = webThemes[webNetworks.length % webThemes.length];
-      const id = 'web_net_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
-      const features = [];
-      const labels = [];
-      const boundsPts = [];
-      let count = 0;
+  /* ARMAZENAMENTO LOCAL (INDEXEDDB) */
+  const IDB_NAME = 'GeoViewerWebLayersDB';
+  const IDB_STORE = 'layers';
 
-      const placemarks = xml.getElementsByTagName('Placemark');
-      for (let i = 0; i < placemarks.length; i++) {
-        const pm = placemarks[i];
-        const rawName = pm.getElementsByTagName('name')[0]?.textContent?.trim() || '';
-        const rawDesc = pm.getElementsByTagName('description')[0]?.textContent?.trim() || '';
-        const desc = cleanWebDesc(rawDesc);
-        const cc = isWebCc(rawName) || isWebCc(desc);
-        const color = cc ? theme.ccStroke : theme.stroke;
-
-        const pts = pm.getElementsByTagName('Point');
-        for (let p = 0; p < pts.length; p++) {
-          const coords = parseWebCoords(pts[p].getElementsByTagName('coordinates')[0]?.textContent || '');
-          for (const ll of coords) {
-            const title = rawName || `Ponto ${count + 1}`;
-            features.push({
-              type: 'Feature',
-              geometry: { type: 'Point', coordinates: [ll[1], ll[0]] },
-              properties: { title, network: name + (cc ? ' • CC' : ''), desc, color, isCc: cc ? 1 : 0 }
-            });
-            if (rawName) {
-              webSearchable.push({ label: rawName, network: name, desc, latlng: ll, color });
-              labels.push({ text: rawName, latlng: ll, color, isCc: cc });
-            }
-            boundsPts.push(ll);
-            count++;
-          }
-        }
-
-        const lines = pm.getElementsByTagName('LineString');
-        for (let l = 0; l < lines.length; l++) {
-          const coords = parseWebCoords(lines[l].getElementsByTagName('coordinates')[0]?.textContent || '');
-          if (coords.length > 1) {
-            const title = rawName || `Trecho ${count + 1}`;
-            features.push({
-              type: 'Feature',
-              geometry: { type: 'LineString', coordinates: coords.map(c => [c[1], c[0]]) },
-              properties: { title, network: name + (cc ? ' • CC' : ''), desc, color, width: cc ? theme.weight + 2 : theme.weight, isCc: cc ? 1 : 0 }
-            });
-            for (const c of coords) boundsPts.push(c);
-            count++;
-          }
-        }
-      }
-
-      if (!count) return;
-
-      const srcId = `web_src_${id}`;
-      const lineId = `web_line_${id}`;
-      const ptId = `web_pt_${id}`;
-
-      const applyLayer = () => {
-        if (webMap.getSource(srcId)) return;
-        webMap.addSource(srcId, { type: 'geojson', data: { type: 'FeatureCollection', features } });
-        webMap.addLayer({
-          id: lineId,
-          type: 'line',
-          source: srcId,
-          filter: ['==', ['geometry-type'], 'LineString'],
-          layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': ['get', 'color'], 'line-width': ['get', 'width'] }
-        });
-        webMap.addLayer({
-          id: ptId,
-          type: 'circle',
-          source: srcId,
-          filter: ['==', ['geometry-type'], 'Point'],
-          paint: {
-            'circle-radius': ['case', ['==', ['get', 'isCc'], 1], 9.5, 7.5],
-            'circle-color': ['get', 'color'],
-            'circle-stroke-color': ['case', ['==', ['get', 'isCc'], 1], '#ffffff', '#090d16'],
-            'circle-stroke-width': ['case', ['==', ['get', 'isCc'], 1], 2.8, 2.2]
-          }
-        });
-
-        // Clique sobre bolinha dispara animação pulsante + pílula de inspeção
-        webMap.on('click', ptId, e => {
-          if (!e.features || !e.features.length) return;
-          const feat = e.features[0];
-          const props = feat.properties || {};
-          const geom = feat.geometry?.coordinates;
-          const ll = (Array.isArray(geom) && geom.length >= 2) ? [geom[1], geom[0]] : [e.lngLat.lat, e.lngLat.lng];
-          showWebHighlightMarker(props.title, ll);
-          openWebInspectCard(props.title, props.network, ll, props.color, props.desc);
-        });
-
-        webMap.on('click', lineId, e => {
-          if (!e.features || !e.features.length) return;
-          const props = e.features[0].properties || {};
-          openWebInspectCard(props.title, props.network, [e.lngLat.lat, e.lngLat.lng], props.color, props.desc);
-        });
+  function openLayersIdb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error('IndexedDB indisponível'));
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: 'id' });
       };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
 
-      if (webMap.isStyleLoaded()) applyLayer();
-      else webMap.once('load', applyLayer);
+  async function persistLayerStorage(id, name, kmlText, visible) {
+    try {
+      const db = await openLayersIdb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put({ id: String(id), name, kmlText, visible: !!visible, savedAt: Date.now() });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (e) {}
+  }
 
-      let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
-      for (const [lat, lng] of boundsPts) {
-        if (lat < minLat) minLat = lat;
-        if (lat > maxLat) maxLat = lat;
-        if (lng < minLng) minLng = lng;
-        if (lng > maxLng) maxLng = lng;
-      }
-      const bounds = boundsPts.length ? [[minLng, minLat], [maxLng, maxLat]] : null;
+  async function deletePersistedLayer(id) {
+    try {
+      const db = await openLayersIdb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(String(id));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (e) {}
+  }
 
-      webNetworks.push({ id, name, theme, count, bounds, lineId, ptId, labels, visible: true });
-      renderWebLayersList();
-      redrawWebLabels();
-      setWebStatus(`${webNetworks.length} camada(s)`);
+  async function restoreSavedLayersOnBoot() {
+    if (!map) return;
+    if (!map.isStyleLoaded()) {
+      map.once('load', restoreSavedLayersOnBoot);
+      return;
+    }
+    let items = [];
+    try {
+      const db = await openLayersIdb();
+      items = await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    } catch (e) {}
 
-      if (shouldFit && bounds) {
-        webMap.fitBounds(bounds, { padding: 56, maxZoom: 17, duration: 500 });
-      }
+    if (items.length === 0) {
+      await loadDemoNetwork(true);
+      return;
     }
 
-    async function loadSampleWebData() {
-      if (!webMap) initWebMap();
-      // Limpa anteriores se recarregar
-      for (const net of webNetworks) {
-        if (webMap.getLayer(net.ptId)) webMap.removeLayer(net.ptId);
-        if (webMap.getLayer(net.lineId)) webMap.removeLayer(net.lineId);
-        if (webMap.getSource(`web_src_${net.id}`)) webMap.removeSource(`web_src_${net.id}`);
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      if (item.kmlText) {
+        await parseAndAddKmlFast(item.name, item.kmlText, { savedId: item.id, initialVisible: true, skipSave: true, skipFit: i > 0 });
       }
-      webNetworks.length = 0;
-      webSearchable.length = 0;
-
-      await addWebKmlLayer('JAL_DEMO.kml', SAMPLE_KML_JAL, false);
-      await addWebKmlLayer('SAB_DEMO.kml', SAMPLE_KML_SAB, true);
-      showToast('Camadas de demonstração JAL e SAB carregadas no GeoViewer WEB.');
     }
+    renderLayersList();
+    renderSeDrawer();
+    renderLegendDynamicList();
+    redrawLabelsCanvas();
+  }
 
-    async function handleWebFiles(fileList) {
-      if (!fileList || !fileList.length) return;
-      for (const file of fileList) {
-        const lower = (file.name || '').toLowerCase();
-        if (lower.endsWith('.kmz')) {
-          if (typeof JSZip === 'undefined') {
-            showToast('JSZip não disponível.');
-            continue;
-          }
+  async function loadDemoNetwork(silent) {
+    if (!map) initMap();
+    const existing = networks.find(n => n.name === 'SE_JALES_DEMO.kml');
+    if (existing) {
+      if (!existing.visible) toggleNetwork(networks.indexOf(existing));
+      zoomToNetwork(networks.indexOf(existing));
+      return;
+    }
+    const demoKml = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>SE_JALES_DEMO</name>
+    <Placemark>
+      <name>Alimentador JAL-01</name>
+      <description>Tronco principal 13.8 kV</description>
+      <LineString><coordinates>-50.5535,-20.2712,0 -50.5508,-20.2696,0 -50.5482,-20.2681,0 -50.5454,-20.2665,0</coordinates></LineString>
+    </Placemark>
+    <Placemark>
+      <name>JAL05609</name>
+      <description>Chave Faca Tripolar - Ramal Norte</description>
+      <Point><coordinates>-50.5508,-20.2696,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>JAL08412 CC</name>
+      <description>Chave de Interligação Circuito Crítico (CC)</description>
+      <Point><coordinates>-50.5482,-20.2681,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>JAL09104</name>
+      <description>Transformador 75 kVA</description>
+      <Point><coordinates>-50.5454,-20.2665,0</coordinates></Point>
+    </Placemark>
+  </Document>
+</kml>`;
+    await parseAndAddKmlFast('SE_JALES_DEMO.kml', demoKml, { skipSave: true, skipFit: false });
+    renderLayersList();
+    renderSeDrawer();
+    renderLegendDynamicList();
+    redrawLabelsCanvas();
+    if (!silent) setStatus('Rede Demo');
+  }
+
+  function locateUser() {
+    if (!map || !navigator.geolocation) return;
+    if (followGpsActive) { stopGpsFollow('GPS off'); return; }
+    followGpsActive = true;
+    updateGpsFollowButtons();
+    setStatus('GPS...');
+
+    gpsWatchId = navigator.geolocation.watchPosition(
+      pos => {
+        const { latitude, longitude, accuracy } = pos.coords;
+        document.getElementById('coord-text').textContent = `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`; if (!userGpsMarker) { const el = document.createElement('div'); el.style.cssText = 'width:20px;height:20px;border-radius:50\%;background:#10b981;border:3px solid #fff;box-shadow:0 0 10px rgba(16,185,129,0.9);'; userGpsMarker = new maplibregl.Marker({ element: el }).setLngLat([longitude, latitude]).addTo(map); } else { userGpsMarker.setLngLat([longitude, latitude]); } if (followGpsActive) { map.easeTo({ center: [longitude, latitude], zoom: Math.max(map.getZoom(), 18), duration: 450 }); setStatus(`GPS ~${Math.round(accuracy)}m`);
+        }
+      },
+      err => { stopGpsFollow(); alert('Falha no GPS: ' + err.message); },
+      { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
+    );
+  }
+
+  async function handleFiles(fileList) {
+    if (!fileList || fileList.length === 0) return;
+    if (!map) initMap();
+    for (let i = 0; i < fileList.length; i++) {
+      const file = fileList[i];
+      const lowerName = (file.name || '').toLowerCase();
+      showLoadingPopup(file.name, 'Lendo arquivo...', 15);
+      try {
+        let kmlText = '';
+        if (lowerName.endsWith('.kmz')) {
           const buf = await file.arrayBuffer();
           const zip = await JSZip.loadAsync(buf);
-          const kmlEntry = Object.values(zip.files)
-            .filter(f => !f.dir && f.name.toLowerCase().endsWith('.kml'))
-            .sort((a, b) => a.name.length - b.name.length)[0];
-          if (!kmlEntry) {
-            showToast(`Nenhum .kml encontrado em ${file.name}`);
-            continue;
-          }
-          const kmlText = await kmlEntry.async('string');
-          await addWebKmlLayer(file.name, kmlText, true);
+          const entries = Object.values(zip.files).filter(f => !f.dir && f.name.toLowerCase().endsWith('.kml'));
+          entries.sort((a, b) => a.name.length - b.name.length);
+          if (!entries.length) { hideLoadingPopup(); alert(`Nenhum .kml em ${file.name}`); continue; }
+          kmlText = await entries[0].async('string');
         } else {
-          const text = await file.text();
-          await addWebKmlLayer(file.name, text, true);
+          kmlText = await file.text();
+        }
+        if (!kmlText.trim()) { hideLoadingPopup(); continue; }
+        await parseAndAddKmlFast(file.name, kmlText, {}, pct => showLoadingPopup(file.name, 'Renderizando...', pct));
+        showLoadingPopup(file.name, 'Concluído!', 100);
+        await new Promise(r => setTimeout(r, 120));
+      } catch (err) {
+        hideLoadingPopup();
+        alert(`Erro ao ler ${file.name}:${err.message}`);
+      }
+    }
+    hideLoadingPopup();
+    renderLayersList();
+    renderSeDrawer();
+    renderLegendDynamicList();
+    redrawLabelsCanvas();
+  }
+
+  function parseCoordsFast(coordStr) {
+    const out = [];
+    const tokens = coordStr.trim().split(/\s+/);
+    for (let i = 0; i < tokens.length; i++) {
+      const parts = tokens[i].split(',');
+      if (parts.length < 2) continue;
+      const lng = parseFloat(parts[0]);
+      const lat = parseFloat(parts[1]);
+      if (!Number.isNaN(lat) && !Number.isNaN(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) out.push([lat, lng]);
+    }
+    return out;
+  }
+
+  function computeBoundsFromPoints(pts) {
+    if (!pts || !pts.length) return null;
+    let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+    for (let i = 0; i < pts.length; i++) {
+      if (pts[i][0] < minLat) minLat = pts[i][0];
+      if (pts[i][0] > maxLat) maxLat = pts[i][0];
+      if (pts[i][1] < minLng) minLng = pts[i][1];
+      if (pts[i][1] > maxLng) maxLng = pts[i][1];
+    }
+    return [[minLng, minLat], [maxLng, maxLat]];
+  }
+
+  async function parseAndAddKmlFast(fileName, kmlText, opts, onProgress) {
+    opts = opts || {};
+    const cleanXml = kmlText.replace(/^\uFEFF/, '').trim();
+    const xml = new DOMParser().parseFromString(cleanXml, 'text/xml');
+    if (xml.getElementsByTagName('parsererror').length > 0) { alert(`XML inválido em ${fileName}`); return null; }  const theme = getThemeForIndex(networks.length); const netId = opts.savedId \vert{}\vert{} ('layer_' + Date.now() + '_' + Math.floor(Math.random() * 100000)); const isVisible = opts.initialVisible !== undefined ? !!opts.initialVisible : true;  const features = []; const boundsPts = []; const netLabels = []; let countItems = 0; let countCc = 0;  const placemarks = xml.getElementsByTagName('Placemark'); const totalPm = placemarks.length;  for (let i = 0; i < totalPm; i++) { const pm = placemarks[i]; const nameNode = pm.getElementsByTagName('name')[0]; const descNode = pm.getElementsByTagName('description')[0]; const rawName = nameNode && nameNode.textContent ? nameNode.textContent.trim() : ''; const rawDesc = descNode && descNode.textContent ? descNode.textContent.trim() : ''; const cleanDesc = rawDesc.includes('<') \vert{}\vert{} rawDesc.includes('&') ? cleanKmlDescription(rawDesc) : rawDesc; const validName = shouldIgnoreItem(rawName) ? '' : rawName;  const ccFlag = isCcItem(validName) \vert{}\vert{} isCcItem(cleanDesc); if (ccFlag) countCc++; const itemColor = ccFlag ? theme.ccStroke : theme.stroke;  const pts = pm.getElementsByTagName('Point'); for (let p = 0; p < pts.length; p++) { const cNode = pts[p].getElementsByTagName('coordinates')[0]; if (!cNode \vert{}\vert{} !cNode.textContent) continue; const coords = parseCoordsFast(cNode.textContent); for (let k = 0; k < coords.length; k++) { const ll = coords[k]; const itemLabel = validName \vert{}\vert{} `Ponto ${countItems + 1}`;
+          features.push({
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [ll[1], ll[0]] },
+            properties: { title: itemLabel, network: fileName + (ccFlag ? ' • CC' : ''), desc: cleanDesc, color: itemColor, isCc: ccFlag ? 1 : 0 }
+          });
+          if (validName) {
+            searchableItems.push({ label: validName, network: fileName, desc: cleanDesc, latlng: ll, color: itemColor });
+            netLabels.push({ text: validName, latlng: ll, color: itemColor, isCc: ccFlag });
+          }
+          boundsPts.push(ll);
+          countItems++;
         }
       }
-      showToast('Arquivo(s) carregado(s) no GeoViewer WEB.');
-    }
 
-    function renderWebLayersList() {
-      const list = document.getElementById('web-layers-list');
-      const cnt = document.getElementById('web-layer-count');
-      if (cnt) cnt.textContent = webNetworks.length;
-      if (!list) return;
+      const lines = pm.getElementsByTagName('LineString');
+      for (let l = 0; l < lines.length; l++) {
+        const cNode = lines[l].getElementsByTagName('coordinates')[0];
+        if (!cNode || !cNode.textContent) continue;
+        const coords = parseCoordsFast(cNode.textContent);
+        if (coords.length > 1) {
+          const lineCoords = coords.map(c => [c[1], c[0]]);
+          const midPt = coords[Math.floor(coords.length / 2)];
+          features.push({
+            type: 'Feature',
+            geometry: { type: 'LineString', coordinates: lineCoords },
+            properties: { title: validName || `Trecho ${countItems + 1}`, network: fileName, desc: cleanDesc, color: itemColor, width: ccFlag ? theme.weight + 2 : theme.weight, isCc: ccFlag ? 1 : 0 } }); if (validName) searchableItems.push({ label: validName, network: fileName, desc: cleanDesc, latlng: midPt, color: itemColor }); for (let b = 0; b < coords.length; b++) boundsPts.push(coords[b]); countItems++; } }  if ((i + 1) \% 1000 === 0 && onProgress) { onProgress(30 + Math.round(((i + 1) / totalPm) * 60)); await new Promise(r => setTimeout(r, 0)); } }  if (!countItems) return null;  const sourceId = `src_${netId}`;
+    const lineLayerId = `line_${netId}`; const pointLayerId = `pt_${netId}`;
+    const mapLayerIds = [lineLayerId, pointLayerId];
+    const visProp = isVisible ? 'visible' : 'none';
 
-      if (!webNetworks.length) {
-        list.innerHTML = '<div class="text-xs text-slate-400 text-center py-6">Nenhuma camada carregada.</div>';
-        return;
+    map.addSource(sourceId, { type: 'geojson', data: { type: 'FeatureCollection', features } });
+    map.addLayer({
+      id: lineLayerId, type: 'line', source: sourceId,
+      filter: ['==', ['geometry-type'], 'LineString'],
+      layout: { visibility: visProp, 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['get', 'color'], 'line-width': ['get', 'width'] }
+    });
+    map.addLayer({
+      id: pointLayerId, type: 'circle', source: sourceId,
+      filter: ['==', ['geometry-type'], 'Point'],
+      layout: { visibility: visProp },
+      paint: {
+        'circle-radius': ['case', ['==', ['get', 'isCc'], 1], 9.5, 7.5],
+        'circle-color': ['get', 'color'],
+        'circle-stroke-color': ['case', ['==', ['get', 'isCc'], 1], '#ffffff', '#090d16'],
+        'circle-stroke-width': ['case', ['==', ['get', 'isCc'], 1], 2.8, 2.2]
       }
+    });
 
-      list.innerHTML = '';
-      webNetworks.forEach((net, idx) => {
-        const card = document.createElement('div');
-        card.className = `rounded-xl bg-[#1e293b] border border-slate-700 p-2.5 flex items-center justify-between gap-2 ${net.visible ? '' : 'opacity-50'}`;
-        card.innerHTML = `
-          <button type="button" onclick="toggleWebLayer(${idx})" class="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer">
-            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/60" style="background:${net.theme.stroke}"></span>
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-white truncate">${net.name}</div>
-              <div class="text-[11px] text-slate-400">${net.count} itens • ${net.visible ? 'Visível' : 'Inibida'}</div>
-            </div>
-          </button>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="toggleWebLayer(${idx})" class="px-2 py-1 rounded-lg bg-[#090d16] text-xs cursor-pointer">${net.visible ? '👁️' : '🚫'}</button>
-            <button type="button" onclick="zoomToWebLayer(${idx})" class="px-2 py-1 rounded-lg bg-[#090d16] text-xs cursor-pointer">🎯</button>
+    map.on('click', pointLayerId, e => {
+      if (!e.features || !e.features.length) return;
+      const feat = e.features[0];
+      const props = feat.properties || {};
+      const coords = feat.geometry.coordinates;
+      const ll = [coords[1], coords[0]];
+      showSearchHighlightMarker(props.title, ll);
+      openInspectCard(props.title, props.network, ll, props.color, props.desc);
+    });
+
+    map.on('click', lineLayerId, e => {
+      if (!e.features || !e.features.length) return;
+      const props = e.features[0].properties || {};
+      openInspectCard(props.title, props.network, [e.lngLat.lat, e.lngLat.lng], props.color, props.desc);
+    });
+
+    const netBounds = computeBoundsFromPoints(boundsPts);
+    const netObj = { id: netId, name: fileName, theme, count: countItems, ccCount: countCc, bounds: netBounds, sourceId, mapLayerIds, labels: netLabels, visible: isVisible };
+    networks.push(netObj);
+    if (!opts.skipSave) persistLayerStorage(netId, fileName, cleanXml, isVisible);
+    if (!opts.skipFit && netBounds) {
+      map.fitBounds(netBounds, { padding: 48, maxZoom: 18, duration: 500 });
+      document.getElementById('sidebar').classList.remove('open');
+    }
+    return netObj;
+  }
+
+  function toggleFabMenu() {
+    closeSeDrawer();
+    closeTopSearchResults();
+    const list = document.getElementById('fab-actions-list');
+    const btn = document.getElementById('fab-main-btn');
+    const isOpen = list.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+  }
+  function closeFabMenu() {
+    document.getElementById('fab-actions-list').classList.remove('open');
+    document.getElementById('fab-main-btn').classList.remove('open');
+  }
+  function toggleSeDrawer() {
+    closeFabMenu();
+    closeTopSearchResults();
+    const panel = document.getElementById('se-drawer-panel');
+    const btn = document.getElementById('se-fab-btn');
+    const isOpen = panel.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+  }
+  function closeSeDrawer() {
+    document.getElementById('se-drawer-panel').classList.remove('open');
+    document.getElementById('se-fab-btn').classList.remove('open');
+  }
+
+  function setAllNetworksVisibility(targetVisible) {
+    if (!map || !networks.length) return;
+    const vis = targetVisible ? 'visible' : 'none';
+    networks.forEach(net => {
+      net.visible = !!targetVisible;
+      net.mapLayerIds.forEach(lid => { if (map.getLayer(lid)) map.setLayoutProperty(lid, 'visibility', vis); });
+    });
+    renderLayersList();
+    renderSeDrawer();
+    renderLegendDynamicList();
+    redrawLabelsCanvas();
+  }
+
+  function renderSeDrawer() {
+    const listEl = document.getElementById('se-drawer-list');
+    const counterEl = document.getElementById('se-fab-counter');
+    const fabBtn = document.getElementById('se-fab-btn');
+    const activeCount = networks.filter(n => n.visible).length;
+    if (counterEl) counterEl.textContent = `${activeCount}/${networks.length}`;
+    if (fabBtn) fabBtn.classList.toggle('has-active', activeCount > 0 && !fabBtn.classList.contains('open'));
+    if (!listEl) return;
+    if (!networks.length) {
+      listEl.innerHTML = '<div style="font-size:13px;color:#94a3b8;text-align:center;padding:12px;">Nenhuma camada carregada.</div>';
+      return;
+    }
+    listEl.innerHTML = '';
+    networks.forEach((net, idx) => {
+      const row = document.createElement('div');
+      row.className = 'se-drawer-item' + (net.visible ? '' : ' hidden-layer');
+      row.style.backgroundColor = net.theme.bg;
+      row.style.color = net.theme.text;
+      row.innerHTML = `
+        <button type="button" class="se-drawer-toggle" onclick="toggleNetwork(${idx})">
+          <span>${net.visible ? '👁️' : '🚫'}</span>
+          <span class="se-drawer-name">${net.name}</span>
+          <span class="se-drawer-badge">${net.count}</span>
+        </button>
+        <button type="button" class="se-drawer-zoom" onclick="zoomToNetwork(${idx});closeSeDrawer()">🎯</button>
+      `;
+      listEl.appendChild(row);
+    });
+  }
+
+  function renderLayersList() {
+    const container = document.getElementById('layers-list');
+    document.getElementById('layer-count').textContent = networks.length;
+    if (!networks.length) {
+      container.innerHTML = '<div style="font-size:13px;color:#64748b;text-align:center;padding:16px;">Nenhum arquivo carregado.</div>';
+      return;
+    }
+    container.innerHTML = '';
+    networks.forEach((net, idx) => {
+      const card = document.createElement('div');
+      card.className = 'layer-card';
+      card.style.opacity = net.visible ? '1' : '0.5';
+      card.innerHTML = `
+        <div class="layer-info" onclick="toggleNetwork(${idx})">
+          <span class="layer-dot" style="background:${net.theme.stroke};"></span>
+          <div style="overflow:hidden;">
+            <div class="layer-name">${net.name}</div>
+            <div class="layer-meta">${net.count} itens • ${net.ccCount || 0} CC</div>
           </div>
-        `;
-        list.appendChild(card);
-      });
-    }
-
-    function toggleWebLayer(idx) {
-      if (!webMap || !webNetworks[idx]) return;
-      const net = webNetworks[idx];
-      net.visible = !net.visible;
-      const vis = net.visible ? 'visible' : 'none';
-      if (webMap.getLayer(net.lineId)) webMap.setLayoutProperty(net.lineId, 'visibility', vis);
-      if (webMap.getLayer(net.ptId)) webMap.setLayoutProperty(net.ptId, 'visibility', vis);
-      renderWebLayersList();
-      redrawWebLabels();
-    }
-
-    function setAllWebLayersVisible(visFlag) {
-      if (!webMap) return;
-      const vis = visFlag ? 'visible' : 'none';
-      webNetworks.forEach(net => {
-        net.visible = !!visFlag;
-        if (webMap.getLayer(net.lineId)) webMap.setLayoutProperty(net.lineId, 'visibility', vis);
-        if (webMap.getLayer(net.ptId)) webMap.setLayoutProperty(net.ptId, 'visibility', vis);
-      });
-      renderWebLayersList();
-      redrawWebLabels();
-    }
-
-    function zoomToWebLayer(idx) {
-      const net = webNetworks[idx];
-      if (webMap && net && net.bounds) {
-        webMap.fitBounds(net.bounds, { padding: 52, maxZoom: 18, duration: 500 });
-      }
-    }
-
-    function fitAllWebLayers() {
-      if (!webMap) return;
-      const visNets = webNetworks.filter(n => n.visible && n.bounds);
-      if (!visNets.length) return;
-      let minLng = 180, minLat = 90, maxLng = -180, maxLat = -90;
-      for (const n of visNets) {
-        if (n.bounds[0][0] < minLng) minLng = n.bounds[0][0];
-        if (n.bounds[0][1] < minLat) minLat = n.bounds[0][1];
-        if (n.bounds[1][0] > maxLng) maxLng = n.bounds[1][0];
-        if (n.bounds[1][1] > maxLat) maxLat = n.bounds[1][1];
-      }
-      webMap.fitBounds([[minLng, minLat], [maxLng, maxLat]], { padding: 52, maxZoom: 18, duration: 500 });
-    }
-
-    function handleWebSearch(query, source) {
-      const q = (query || '').trim().toLowerCase();
-      const topClear = document.getElementById('web-top-search-clear');
-      if (source === 'top' && topClear) {
-        topClear.classList.toggle('hidden', !q);
-      }
-      const box = document.getElementById(source === 'top' ? 'web-top-search-results' : 'web-sidebar-results');
-      if (!box) return;
-      if (!q) {
-        box.classList.add('hidden');
-        box.innerHTML = '';
-        return;
-      }
-
-      const matches = webSearchable.filter(
-        item => item.label.toLowerCase().includes(q) ||
-                item.network.toLowerCase().includes(q) ||
-                (item.desc && item.desc.toLowerCase().includes(q))
-      ).slice(0, 25);
-
-      box.classList.remove('hidden');
-      box.classList.add('flex');
-      box.innerHTML = '';
-
-      if (!matches.length) {
-        box.innerHTML = '<div class="text-xs text-slate-400 px-2 py-1.5">Nenhuma chave encontrada.</div>';
-        return;
-      }
-
-      matches.forEach(item => {
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = 'w-full px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-left flex items-center justify-between gap-2 text-xs cursor-pointer';
-        row.innerHTML = `<span class="font-extrabold text-white">${item.label}</span><span class="text-[11px] text-sky-300 truncate">${item.network}</span>`;
-        row.onclick = () => {
-          if (webMap && item.latlng) {
-            webMap.flyTo({ center: [item.latlng[1], item.latlng[0]], zoom: 18, duration: 500 });
-            showWebHighlightMarker(item.label, item.latlng);
-          }
-          openWebInspectCard(item.label, item.network, item.latlng, item.color, item.desc);
-          box.classList.add('hidden');
-          if (source === 'sidebar' && window.innerWidth < 768) {
-            toggleWebSidebar();
-          }
-        };
-        box.appendChild(row);
-      });
-    }
-
-    function clearWebTopSearch() {
-      const inp = document.getElementById('web-top-search-input');
-      const clear = document.getElementById('web-top-search-clear');
-      const box = document.getElementById('web-top-search-results');
-      if (inp) inp.value = '';
-      if (clear) clear.classList.add('hidden');
-      if (box) box.classList.add('hidden');
-    }
-
-    function openWebInspectCard(title, network, latlng, color, desc) {
-      webActiveInspectLatLng = latlng;
-      const card = document.getElementById('web-inspect-card');
-      document.getElementById('web-inspect-title').textContent = title || 'Ponto';
-      const sub = document.getElementById('web-inspect-sub');
-      sub.textContent = network || 'Camada';
-      sub.style.color = color || '#38bdf8';
-
-      const descEl = document.getElementById('web-inspect-desc');
-      if (desc) {
-        descEl.textContent = desc;
-        descEl.classList.remove('hidden');
-      } else {
-        descEl.textContent = '';
-        descEl.classList.add('hidden');
-      }
-
-      document.getElementById('web-inspect-coords').textContent = `${latlng[0].toFixed(6)}, ${latlng[1].toFixed(6)}`;
-      document.getElementById('web-inspect-gmaps').href = `https://www.google.com/maps/dir/?api=1&destination=${latlng[0]},${latlng[1]}`;
-
-      card.classList.remove('hidden');
-      card.classList.add('flex');
-    }
-
-    function closeWebInspectCard() {
-      clearWebHighlightMarker();
-      const card = document.getElementById('web-inspect-card');
-      if (card) {
-        card.classList.add('hidden');
-        card.classList.remove('flex');
-      }
-    }
-
-    function copyWebInspectCoords() {
-      if (!webActiveInspectLatLng) return;
-      const txt = `${webActiveInspectLatLng[0].toFixed(6)}, ${webActiveInspectLatLng[1].toFixed(6)}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast(`Coordenada copiada: ${txt}`)).catch(() => {});
-      }
-    }
-
-    /* ===================================================================== */
-    /* CROQUI DO GEOVIEWER WEB COM DESTAQUE E MARCA D'ÁGUA                  */
-    /* ===================================================================== */
-    const webSketchCanvas = document.getElementById('web-sketch-canvas');
-    const webSketchCtx = webSketchCanvas.getContext('2d');
-    let webSketchTool = 'pen';
-    let webSketchColor = '#ef4444';
-    let webSketchDrawing = false;
-    let webSketchStart = { x: 0, y: 0 };
-    let webSketchActions = [];
-    let webSketchPath = [];
-
-    function openWebSketchMode() {
-      const ws = document.getElementById('web-map-workspace');
-      if (!ws) return;
-      webSketchCanvas.width = ws.clientWidth;
-      webSketchCanvas.height = ws.clientHeight;
-
-      const card = document.getElementById('web-inspect-card');
-      if (card) {
-        card.classList.add('hidden');
-        card.classList.remove('flex');
-      }
-
-      document.getElementById('web-sketch-overlay').classList.remove('hidden');
-      const tb = document.getElementById('web-sketch-toolbar');
-      tb.classList.remove('hidden');
-      tb.classList.add('flex');
-      redrawWebSketch();
-      setWebStatus('Modo Croqui');
-    }
-
-    function closeWebSketchMode() {
-      webSketchDrawing = false;
-      document.getElementById('web-sketch-overlay').classList.add('hidden');
-      const tb = document.getElementById('web-sketch-toolbar');
-      if (tb) {
-        tb.classList.add('hidden');
-        tb.classList.remove('flex');
-      }
-      setWebStatus('Mapa ativo');
-    }
-
-    function setWebSketchTool(tool, btn) {
-      webSketchTool = tool;
-      document.querySelectorAll('.web-tool-btn').forEach(b => {
-        b.className = 'web-tool-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 text-xs font-bold cursor-pointer';
-      });
-      if (btn) {
-        btn.className = 'web-tool-btn px-3 py-1.5 rounded-lg bg-sky-400 text-slate-950 text-xs font-extrabold cursor-pointer';
-      }
-    }
-
-    function setWebSketchColor(color, btn) {
-      webSketchColor = color;
-      document.querySelectorAll('.web-color-dot').forEach(d => d.classList.remove('ring-2', 'ring-sky-400'));
-      if (btn) btn.classList.add('ring-2', 'ring-sky-400');
-    }
-
-    function undoWebSketch() {
-      webSketchActions.pop();
-      redrawWebSketch();
-    }
-
-    function clearWebSketch() {
-      webSketchActions = [];
-      redrawWebSketch();
-    }
-
-    function getWebSketchPos(e) {
-      const r = webSketchCanvas.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
-    }
-
-    webSketchCanvas.addEventListener('pointerdown', e => {
-      const pos = getWebSketchPos(e);
-      if (webSketchTool === 'text') {
-        const inp = prompt('Texto da anotação:');
-        if (inp && inp.trim()) {
-          webSketchActions.push({ type: 'text', color: webSketchColor, x: pos.x, y: pos.y, text: inp.trim() });
-          redrawWebSketch();
-        }
-        return;
-      }
-      webSketchDrawing = true;
-      webSketchStart = pos;
-      if (webSketchTool === 'pen') webSketchPath = [pos];
+        </div>
+        <div style="display:flex;gap:5px;">
+          <button type="button" class="icon-btn" onclick="toggleNetwork(${idx})">${net.visible ? '👁️' : '🚫'}</button>
+          <button type="button" class="icon-btn" onclick="zoomToNetwork(${idx})">🎯</button>
+          <button type="button" class="icon-btn" onclick="removeNetwork(${idx})">🗑️</button>
+        </div>
+      `;
+      container.appendChild(card);
     });
+  }
 
-    webSketchCanvas.addEventListener('pointermove', e => {
-      if (!webSketchDrawing) return;
-      const pos = getWebSketchPos(e);
-      redrawWebSketch();
-      webSketchCtx.strokeStyle = webSketchColor;
-      webSketchCtx.fillStyle = webSketchColor;
-      webSketchCtx.lineWidth = 4;
-      webSketchCtx.lineCap = 'round';
-      webSketchCtx.lineJoin = 'round';
-      if (webSketchTool === 'pen') {
-        webSketchPath.push(pos);
-        drawWebPolyline(webSketchPath);
-      } else if (webSketchTool === 'line') {
-        webSketchCtx.beginPath();
-        webSketchCtx.moveTo(webSketchStart.x, webSketchStart.y);
-        webSketchCtx.lineTo(pos.x, pos.y);
-        webSketchCtx.stroke();
-      } else if (webSketchTool === 'arrow') {
-        drawWebArrow(webSketchStart.x, webSketchStart.y, pos.x, pos.y);
-      }
+  function toggleNetwork(idx) {
+    const net = networks[idx];
+    if (!net || !map) return;
+    net.visible = !net.visible;
+    const vis = net.visible ? 'visible' : 'none';
+    net.mapLayerIds.forEach(lid => { if (map.getLayer(lid)) map.setLayoutProperty(lid, 'visibility', vis); });
+    renderLayersList();
+    renderSeDrawer();
+    renderLegendDynamicList();
+    redrawLabelsCanvas();
+  }
+
+  function zoomToNetwork(idx) {
+    const net = networks[idx];
+    if (net && net.bounds && map) map.fitBounds(net.bounds, { padding: 48, maxZoom: 18, duration: 500 });
+  }
+
+  function fitAllNetworks() {
+    if (!map) return;
+    const visibleNets = networks.filter(n => n.visible && n.bounds);
+    if (!visibleNets.length) return;
+    let minLng = 180, minLat = 90, maxLng = -180, maxLat = -90;
+    visibleNets.forEach(n => {
+      if (n.bounds[0][0] < minLng) minLng = n.bounds[0][0];
+      if (n.bounds[0][1] < minLat) minLat = n.bounds[0][1];
+      if (n.bounds[1][0] > maxLng) maxLng = n.bounds[1][0];
+      if (n.bounds[1][1] > maxLat) maxLat = n.bounds[1][1];
     });
+    map.fitBounds([[minLng, minLat], [maxLng, maxLat]], { padding: 48, maxZoom: 18, duration: 500 });
+  }
 
-    webSketchCanvas.addEventListener('pointerup', e => {
-      if (!webSketchDrawing) return;
-      webSketchDrawing = false;
-      const pos = getWebSketchPos(e);
-      if (webSketchTool === 'pen' && webSketchPath.length > 1) {
-        webSketchActions.push({ type: 'pen', color: webSketchColor, points: [...webSketchPath] });
-      } else if (webSketchTool === 'line') {
-        webSketchActions.push({ type: 'line', color: webSketchColor, x1: webSketchStart.x, y1: webSketchStart.y, x2: pos.x, y2: pos.y });
-      } else if (webSketchTool === 'arrow') {
-        webSketchActions.push({ type: 'arrow', color: webSketchColor, x1: webSketchStart.x, y1: webSketchStart.y, x2: pos.x, y2: pos.y });
-      }
-      redrawWebSketch();
-    });
-
-    function drawWebPolyline(pts) {
-      if (pts.length < 2) return;
-      webSketchCtx.beginPath();
-      webSketchCtx.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < pts.length; i++) webSketchCtx.lineTo(pts[i].x, pts[i].y);
-      webSketchCtx.stroke();
+  function removeNetwork(idx) {
+    const removed = networks[idx];
+    if (!removed || !map) return;
+    removed.mapLayerIds.forEach(lid => { if (map.getLayer(lid)) map.removeLayer(lid); });
+    if (map.getSource(removed.sourceId)) map.removeSource(removed.sourceId);
+    deletePersistedLayer(removed.id);
+    networks.splice(idx, 1);
+    for (let i = searchableItems.length - 1; i >= 0; i--) {
+      if (searchableItems[i].network === removed.name) searchableItems.splice(i, 1);
     }
+    renderLayersList();
+    renderSeDrawer();
+    renderLegendDynamicList();
+    redrawLabelsCanvas();
+  }
 
-    function drawWebArrow(x1, y1, x2, y2) {
-      const head = 16;
-      const ang = Math.atan2(y2 - y1, x2 - x1);
-      webSketchCtx.beginPath();
-      webSketchCtx.moveTo(x1, y1);
-      webSketchCtx.lineTo(x2, y2);
-      webSketchCtx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
-      webSketchCtx.moveTo(x2, y2);
-      webSketchCtx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
-      webSketchCtx.stroke();
-    }
-
-    function redrawWebSketch() {
-      webSketchCtx.clearRect(0, 0, webSketchCanvas.width, webSketchCanvas.height);
-      for (const act of webSketchActions) {
-        webSketchCtx.strokeStyle = act.color;
-        webSketchCtx.fillStyle = act.color;
-        webSketchCtx.lineWidth = 4;
-        webSketchCtx.lineCap = 'round';
-        webSketchCtx.lineJoin = 'round';
-        if (act.type === 'pen') drawWebPolyline(act.points);
-        else if (act.type === 'line') {
-          webSketchCtx.beginPath();
-          webSketchCtx.moveTo(act.x1, act.y1);
-          webSketchCtx.lineTo(act.x2, act.y2);
-          webSketchCtx.stroke();
-        } else if (act.type === 'arrow') drawWebArrow(act.x1, act.y1, act.x2, act.y2);
-        else if (act.type === 'text') {
-          webSketchCtx.font = 'bold 18px Inter, Segoe UI, sans-serif';
-          const tw = webSketchCtx.measureText(act.text).width;
-          webSketchCtx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-          webSketchCtx.fillRect(act.x - 6, act.y - 20, tw + 12, 26);
-          webSketchCtx.fillStyle = act.color;
-          webSketchCtx.fillText(act.text, act.x, act.y);
-        }
-      }
-    }
-
-    function drawWebHighlightOnExport(fCtx, w, h) {
-      const target = webActiveHighlight || (webActiveInspectLatLng ? {
-        label: document.getElementById('web-inspect-title')?.textContent || 'Chave',
-        latlng: webActiveInspectLatLng
-      } : null);
-      if (!target || !target.latlng) return;
-
-      let pt = { x: w / 2, y: h / 2 };
-      if (webMap) {
-        const proj = webMap.project([target.latlng[1], target.latlng[0]]);
-        if (proj.x >= 0 && proj.x <= w && proj.y >= 0 && proj.y <= h) pt = proj;
-      }
-
-      fCtx.save();
-      fCtx.beginPath();
-      fCtx.arc(pt.x, pt.y, 24, 0, Math.PI * 2);
-      fCtx.fillStyle = 'rgba(250, 204, 21, 0.24)';
-      fCtx.fill();
-      fCtx.lineWidth = 3.5;
-      fCtx.strokeStyle = '#facc15';
-      fCtx.stroke();
-
-      fCtx.beginPath();
-      fCtx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
-      fCtx.fillStyle = '#ef4444';
-      fCtx.fill();
-      fCtx.lineWidth = 3;
-      fCtx.strokeStyle = '#ffffff';
-      fCtx.stroke();
-
-      const tag = target.label || 'Chave';
-      fCtx.font = '900 12px Inter, Segoe UI, sans-serif';
-      const bw = fCtx.measureText(tag).width + 14;
-      const bh = 20;
-      const bx = Math.max(8, Math.min(w - bw - 8, pt.x - bw / 2));
-      const by = Math.max(8, pt.y - 44);
-
-      fCtx.fillStyle = 'rgba(9, 13, 22, 0.96)';
-      fCtx.fillRect(bx, by, bw, bh);
-      fCtx.lineWidth = 1.5;
-      fCtx.strokeStyle = '#facc15';
-      fCtx.strokeRect(bx, by, bw, bh);
-
-      fCtx.fillStyle = '#fef08a';
-      fCtx.textAlign = 'center';
-      fCtx.textBaseline = 'middle';
-      fCtx.fillText(tag, bx + bw / 2, by + bh / 2 + 0.5);
-      fCtx.restore();
-    }
-
-    function exportWebSketchWithWatermark() {
-      const mapCanvas = webMap ? webMap.getCanvas() : null;
-      const out = document.createElement('canvas');
-      out.width = webSketchCanvas.width;
-      out.height = webSketchCanvas.height;
-      const fCtx = out.getContext('2d');
-
-      if (mapCanvas) fCtx.drawImage(mapCanvas, 0, 0, out.width, out.height);
-      else {
-        fCtx.fillStyle = '#081221';
-        fCtx.fillRect(0, 0, out.width, out.height);
-      }
-
-      if (webLabelCanvas) fCtx.drawImage(webLabelCanvas, 0, 0, out.width, out.height);
-      drawWebHighlightOnExport(fCtx, out.width, out.height);
-      fCtx.drawImage(webSketchCanvas, 0, 0, out.width, out.height);
-
-      // Marca d'água diagonal
-      fCtx.save();
-      fCtx.translate(out.width / 2, out.height / 2);
-      fCtx.rotate(-Math.PI / 6);
-      fCtx.font = 'bold 32px Inter, Segoe UI, sans-serif';
-      fCtx.fillStyle = 'rgba(255, 255, 255, 0.16)';
-      fCtx.textAlign = 'center';
-      fCtx.fillText('GeoViewer WEB • CROQUI TÉCNICO', 0, 0);
-      fCtx.restore();
-
-      // Rodapé técnico
-      const barH = 58;
-      fCtx.fillStyle = 'rgba(6, 15, 30, 0.94)';
-      fCtx.fillRect(0, out.height - barH, out.width, barH);
-      fCtx.fillStyle = '#38bdf8';
-      fCtx.fillRect(0, out.height - barH, out.width, 3);
-
-      const c = webMap ? webMap.getCenter() : { lat: -20.2689, lng: -50.5494 };
-      const now = new Date().toLocaleString('pt-BR');
-      fCtx.fillStyle = '#ffffff';
-      fCtx.font = 'bold 14px Inter, Segoe UI, sans-serif';
-      fCtx.textAlign = 'left';
-      fCtx.fillText('GeoViewer WEB — Croqui com Destaque', 14, out.height - 32);
-      fCtx.fillStyle = '#94a3b8';
-      fCtx.font = '12px monospace';
-      fCtx.fillText(`Coord: ${c.lat.toFixed(6)}, ${c.lng.toFixed(6)} | ${now}`, 14, out.height - 12);
-
-      const link = document.createElement('a');
-      link.download = `Croqui_GeoViewer_WEB_${Date.now()}.png`;
-      link.href = out.toDataURL('image/png');
-      link.click();
-      showToast('Croqui exportado com destaque e marca d\'água!');
-    }
-  </script>
+  function toggleLabels() {
+    labelMode = labelMode === 'on' ? 'off' : 'on';
+    const txt = labelMode.toUpperCase();
+    document.getElementById('btn-labels').textContent = `🏷️ Rótulos: ${txt}`;
+    const floatBtn = document.getElementById('float-btn-labels');
+    floatBtn.textContent = `🏷️ Rótulos: ${txt}`; floatBtn.classList.toggle('off-state', labelMode === 'off'); redrawLabelsCanvas(); }  function findSearchMatches(query) { const q = (query \vert{}\vert{} '').trim().toLowerCase(); if (!q) return []; return searchableItems.filter(i => i.label.toLowerCase().includes(q) \vert{}\vert{} i.network.toLowerCase().includes(q) \vert{}\vert{} (i.desc && i.desc.toLowerCase().includes(q)) ).slice(0, 40); }  function focusSearchItem(item) { if (!item \vert{}\vert{} !item.latlng) return; if (map) { map.flyTo({ center: [item.latlng[1], item.latlng[0]], zoom: 18.5, duration: 500 }); showSearchHighlightMarker(item.label, item.latlng); } openInspectCard(item.label, item.network, item.latlng, item.color, item.desc); }  function handleSearch(query) { const box = document.getElementById('search-results-box'); const matches = findSearchMatches(query); if (!query.trim()) { box.style.display = 'none'; box.innerHTML = ''; return; } box.style.display = 'flex'; box.innerHTML = ''; if (!matches.length) { box.innerHTML = '<div style="font-size:12px;color:#94a3b8;padding:6px;">Nenhum resultado.</div>'; return; } matches.forEach(item => { const div = document.createElement('div'); div.className = 'search-hit'; div.innerHTML = `<strong>${item.label}</strong><span style="font-size:11px;color:${item.color || '#38bdf8'};">${item.network}</span>`; div.onclick = () => { focusSearchItem(item); if (window.innerWidth <= 768) toggleSidebar(); }; box.appendChild(div); }); }  function handleTopQuickSearch(query) { const box = document.getElementById('top-search-results'); const clearBtn = document.getElementById('top-search-clear'); const q = (query \vert{}\vert{} '').trim(); if (clearBtn) clearBtn.style.display = q ? 'inline-block' : 'none'; if (!q) { closeTopSearchResults(); return; } const matches = findSearchMatches(q); box.style.display = 'flex'; box.innerHTML = ''; if (!matches.length) { box.innerHTML = '<div style="font-size:12px;color:#cbd5e1;padding:6px 8px;">Nenhuma chave encontrada.</div>'; return; } matches.forEach(item => { const div = document.createElement('div'); div.className = 'top-search-hit'; div.innerHTML = `<strong>${item.label}</strong><span style="font-size:11px;color:${item.color || '#38bdf8'};">${item.network}</span>`; div.onclick = () => { focusSearchItem(item); closeTopSearchResults(); }; box.appendChild(div); }); }  function closeTopSearchResults() { document.getElementById('top-search-results').style.display = 'none'; } function clearTopQuickSearch() { document.getElementById('top-search-input').value = ''; document.getElementById('top-search-clear').style.display = 'none'; closeTopSearchResults(); }  /* CROQUI & EXPORTAÇÃO */ const sketchOverlay = document.getElementById('sketch-overlay'); const sketchToolbar = document.getElementById('sketch-toolbar'); const canvas = document.getElementById('sketch-canvas'); const ctx = canvas.getContext('2d'); let currentTool = 'pen', currentColor = '#ef4444', isDrawing = false, startX = 0, startY = 0, actions = [], currentPath = [];  function openSketchMode() { closeInspectCard(); closeFabMenu(); closeSeDrawer(); closeTopSearchResults(); const ws = document.getElementById('workspace'); canvas.width = ws.clientWidth; canvas.height = ws.clientHeight; sketchOverlay.classList.add('active'); sketchToolbar.classList.add('active'); redrawCanvas(); setStatus('Croqui'); }  function closeSketchMode() { isDrawing = false; sketchOverlay.classList.remove('active'); sketchToolbar.classList.remove('active'); setStatus('Pronto'); }  function setTool(tool, el) { currentTool = tool; document.querySelectorAll('.tool-btn[data-tool]').forEach(b => b.classList.remove('selected')); el.classList.add('selected'); } function setColor(color, el) { currentColor = color; document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected')); el.classList.add('selected'); } function undoSketch() { actions.pop(); redrawCanvas(); } function clearSketch() { actions = []; redrawCanvas(); }  function getPos(e) { const rect = canvas.getBoundingClientRect(); const cx = e.touches ? e.touches[0].clientX : e.clientX; const cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: cx - rect.left, y: cy - rect.top }; }  canvas.addEventListener('pointerdown', e => { const pos = getPos(e); if (currentTool === 'text') { const txt = prompt('Texto da anotação:'); if (txt && txt.trim()) { actions.push({ type: 'text', color: currentColor, x: pos.x, y: pos.y, text: txt.trim() }); redrawCanvas(); } return; } isDrawing = true; startX = pos.x; startY = pos.y; if (currentTool === 'pen') currentPath = [pos]; });  canvas.addEventListener('pointermove', e => { if (!isDrawing) return; const pos = getPos(e); redrawCanvas(); ctx.strokeStyle = currentColor; ctx.fillStyle = currentColor; ctx.lineWidth = 4.5; ctx.lineCap = 'round'; if (currentTool === 'pen') { currentPath.push(pos); drawPolyline(currentPath); } else if (currentTool === 'line') { ctx.beginPath(); ctx.moveTo(startX, startY); ctx.lineTo(pos.x, pos.y); ctx.stroke(); } else if (currentTool === 'arrow') { drawArrow(startX, startY, pos.x, pos.y); } });  canvas.addEventListener('pointerup', e => { if (!isDrawing) return; isDrawing = false; const pos = getPos(e); if (currentTool === 'pen' && currentPath.length > 1) actions.push({ type: 'pen', color: currentColor, points: [...currentPath] }); else if (currentTool === 'line') actions.push({ type: 'line', color: currentColor, x1: startX, y1: startY, x2: pos.x, y2: pos.y }); else if (currentTool === 'arrow') actions.push({ type: 'arrow', color: currentColor, x1: startX, y1: startY, x2: pos.x, y2: pos.y }); redrawCanvas(); });  function drawPolyline(pts) { if (pts.length < 2) return; ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke(); } function drawArrow(x1, y1, x2, y2) { const headlen = 18, angle = Math.atan2(y2 - y1, x2 - x1); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x2 - headlen * Math.cos(angle - Math.PI / 6), y2 - headlen * Math.sin(angle - Math.PI / 6)); ctx.moveTo(x2, y2); ctx.lineTo(x2 - headlen * Math.cos(angle + Math.PI / 6), y2 - headlen * Math.sin(angle + Math.PI / 6)); ctx.stroke(); } function redrawCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); actions.forEach(act => { ctx.strokeStyle = act.color; ctx.fillStyle = act.color; ctx.lineWidth = 4.5; ctx.lineCap = 'round'; if (act.type === 'pen') drawPolyline(act.points); else if (act.type === 'line') { ctx.beginPath(); ctx.moveTo(act.x1, act.y1); ctx.lineTo(act.x2, act.y2); ctx.stroke(); } else if (act.type === 'arrow') drawArrow(act.x1, act.y1, act.x2, act.y2); else if (act.type === 'text') { ctx.font = 'bold 19px Segoe UI, sans-serif'; const w = ctx.measureText(act.text).width; ctx.fillStyle = 'rgba(15, 23, 42, 0.88)'; ctx.fillRect(act.x - 7, act.y - 21, w + 14, 28); ctx.fillStyle = act.color; ctx.fillText(act.text, act.x, act.y); } }); }  function drawHighlightOnExportCanvas(fCtx, w, h) { const target = activeHighlightData \vert{}\vert{} (activeInspectLatLng ? { label: (document.getElementById('inspect-title')?.textContent \vert{}\vert{} 'Ponto').trim(), latlng: activeInspectLatLng } : null); if (!target \vert{}\vert{} !target.latlng) return; let pt = { x: w / 2, y: h / 2 }; if (map) { const p = map.project([target.latlng[1], target.latlng[0]]); if (p.x >= 0 && p.x <= w && p.y >= 0 && p.y <= h) pt = p; } fCtx.save(); fCtx.beginPath(); fCtx.arc(pt.x, pt.y, 22, 0, Math.PI * 2); fCtx.fillStyle = 'rgba(250, 204, 21, 0.24)'; fCtx.fill(); fCtx.lineWidth = 3.5; fCtx.strokeStyle = '#facc15'; fCtx.stroke(); fCtx.beginPath(); fCtx.arc(pt.x, pt.y, 8, 0, Math.PI * 2); fCtx.fillStyle = '#ef4444'; fCtx.fill(); fCtx.lineWidth = 3; fCtx.strokeStyle = '#ffffff'; fCtx.stroke();  const tag = target.label \vert{}\vert{} 'Ponto'; fCtx.font = '900 12px Segoe UI, sans-serif'; const boxW = fCtx.measureText(tag).width + 14, boxH = 20; const boxX = Math.max(8, Math.min(w - boxW - 8, pt.x - boxW / 2)); const boxY = Math.max(8, pt.y - 44); fCtx.fillStyle = 'rgba(9, 13, 22, 0.95)'; fCtx.fillRect(boxX, boxY, boxW, boxH); fCtx.lineWidth = 1.5; fCtx.strokeStyle = '#facc15'; fCtx.strokeRect(boxX, boxY, boxW, boxH); fCtx.fillStyle = '#fef08a'; fCtx.textAlign = 'center'; fCtx.textBaseline = 'middle'; fCtx.fillText(tag, boxX + boxW / 2, boxY + boxH / 2 + 0.5); fCtx.restore(); }  function exportSketchWithWatermark() { const mapCanvas = map ? map.getCanvas() : null; const finalCanvas = document.createElement('canvas'); finalCanvas.width = canvas.width; finalCanvas.height = canvas.height; const fCtx = finalCanvas.getContext('2d');  if (mapCanvas) fCtx.drawImage(mapCanvas, 0, 0, finalCanvas.width, finalCanvas.height); if (labelCanvas) fCtx.drawImage(labelCanvas, 0, 0, finalCanvas.width, finalCanvas.height); drawHighlightOnExportCanvas(fCtx, finalCanvas.width, finalCanvas.height); fCtx.drawImage(canvas, 0, 0, finalCanvas.width, finalCanvas.height);  const barH = 64; fCtx.fillStyle = 'rgba(6, 15, 30, 0.92)'; fCtx.fillRect(0, finalCanvas.height - barH, finalCanvas.width, barH); fCtx.fillStyle = '#38bdf8'; fCtx.fillRect(0, finalCanvas.height - barH, finalCanvas.width, 3);  const center = map ? map.getCenter() : { lat: -20.2689, lng: -50.5494 }; const now = new Date().toLocaleString('pt-BR'); const activeNets = networks.filter(n => n.visible).map(n => n.name).join(', ') \vert{}\vert{} 'Mapa Base';  fCtx.fillStyle = '#ffffff'; fCtx.font = 'bold 16px Segoe UI, sans-serif'; fCtx.fillText('GeoViewer WEB — Croqui Técnico', 16, finalCanvas.height - 36); fCtx.fillStyle = '#94a3b8'; fCtx.font = '13px monospace'; fCtx.fillText(`Coord: ${center.lat.toFixed(6)}, ${center.lng.toFixed(6)} \vert{} Redes:${activeNets} | ${now}`, 16, finalCanvas.height - 14);  const link = document.createElement('a'); link.download = `Croqui_GeoViewer_${Date.now()}.png`;
+    link.href = finalCanvas.toDataURL('image/png');
+    link.click();
+    setStatus('Exportado');
+  }
+</script>
 </body>
 </html>
